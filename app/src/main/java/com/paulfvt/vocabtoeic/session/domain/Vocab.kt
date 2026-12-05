@@ -1,0 +1,53 @@
+package com.paulfvt.vocabtoeic.session.domain
+
+// Vocabulaire tel que le voit la logique de séance, sans rien de Room ni d'Android.
+
+data class VocabWord(
+    val id: String,
+    val themeId: String,
+    val english: String,
+    val partOfSpeech: String,
+    val translations: List<String>,
+    val level: Int,
+    // Phrase avec le trou entre accolades ; null pour un mot personnel ajouté sans phrase.
+    val exampleEnglish: String?,
+    val exampleFrench: String?,
+    val family: List<FamilyMember> = emptyList(),
+    val preposition: Preposition? = null
+)
+
+data class FamilyMember(val english: String, val partOfSpeech: String)
+
+data class Preposition(val answer: String, val sentence: String)
+
+enum class TrapKind { CONFUSABLE, FALSE_FRIEND }
+
+data class Trap(val id: String, val kind: TrapKind, val explanation: String, val items: List<TrapItem>) {
+    // Les pièges ont leur propre répétition espacée, rangée avec celle des mots sous cet identifiant.
+    val reviewId: String get() = TRAP_PREFIX + id
+
+    companion object {
+        const val TRAP_PREFIX = "trap:"
+    }
+}
+
+data class TrapItem(val english: String, val french: String, val sentence: String)
+
+// Phrase coupée autour de son trou : « The meeting has been {scheduled} for Monday. »
+data class GapSentence(val before: String, val answer: String, val after: String) {
+    companion object {
+        private val GAP = Regex("\\{([^{}]+)\\}")
+
+        fun parse(sentence: String): GapSentence? {
+            val match = GAP.find(sentence) ?: return null
+            return GapSentence(
+                before = sentence.substring(0, match.range.first),
+                answer = match.groupValues[1],
+                after = sentence.substring(match.range.last + 1)
+            )
+        }
+    }
+
+    // Phrase complète sans accolades, pour la correction.
+    val full: String get() = before + answer + after
+}

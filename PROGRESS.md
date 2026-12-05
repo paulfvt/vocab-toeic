@@ -1,5 +1,24 @@
 # Avancement
 
+## Phase 2 — Domaine : terminée le 6 décembre 2026
+
+Kotlin pur, sans Android, 49 tests JVM (un commit par étape) :
+- `review/domain` : SM-2 (variante d'Anki : 1 jour, 3 jours, puis × facilité ; « À revoir » remet à zéro), statut
+  nouveau / en apprentissage (< 7 j) / en révision / maîtrisé (≥ 21 j), recalcul de l'état depuis `review_log`.
+  Une seule note par mot et par jour, la plus mauvaise : un mot vu deux fois le même jour n'avance pas deux fois.
+- `core/domain` : correction des réponses écrites (casse, accents, apostrophes, point final ignorés ; une faute de
+  frappe tolérée à partir de 6 lettres, inversion de deux lettres comprise), recherche de doublons, streak.
+- `session/domain` : exercices (phrase à trou avec mauvais choix pris dans la famille, puis les mots confondus, puis
+  le thème ; bonne forme ; préposition ; piège), séance du jour (révisions dues triées par ancienneté et plafonnées,
+  puis nouveaux mots par groupes de 5 en flashcards suivies de leurs paires, un nouveau piège par jour),
+  entraînement libre par thème, file de séance où un mot raté revient 3 exercices plus loin (2 fois au plus).
+- Choix faits sans règle écrite, à valider : les réglages de thème et de niveau ne filtrent que les nouveaux mots
+  (les mots déjà vus restent révisés) ; les pièges ont leur propre répétition espacée (`trap:<id>` dans
+  `review_state`) ; en révision, un mot vu 0-1 fois passe en paires ou flashcard, 2 fois en contexte, 3 fois et
+  plus surtout en écriture.
+- Test sur tout le vocabulaire embarqué : chaque mot donne une phrase à trou à 4 choix distincts, chaque famille un
+  exercice de bonne forme, chaque préposition et chaque piège un exercice.
+
 ## Phase 1 — Vocabulaire : terminée le 6 décembre 2026
 
 Un commit par étape (5 et 6 décembre 2026) :
