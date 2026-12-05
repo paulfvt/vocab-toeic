@@ -2,7 +2,7 @@
 
 Usage : python -I tools/vocab/validate.py
 Entrées : themes/*.json (un fichier par thème) et traps.json (mots piégeux et faux amis).
-Sortie : app/src/main/assets/vocab/vocab.json, réécrit seulement si tout est valide.
+Sorties : app/src/main/assets/vocab/vocab.json et version.txt, réécrits seulement si tout est valide.
 """
 
 import json
@@ -181,6 +181,8 @@ def main() -> int:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     payload = {"version": VOCAB_VERSION, "themes": themes, "traps": traps}
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    # version.txt évite à l'app de relire tout le vocabulaire à chaque lancement pour savoir s'il a changé.
+    (OUTPUT.parent / "version.txt").write_text(f"{VOCAB_VERSION}\n", encoding="utf-8", newline="\n")
     words = sum(len(t["words"]) for t in themes)
     with_family = sum(1 for t in themes for w in t["words"] if "family" in w)
     with_prep = sum(1 for t in themes for w in t["words"] if "preposition" in w)
