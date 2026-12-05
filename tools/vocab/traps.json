@@ -1,0 +1,20 @@
+[
+  {"id": "affect-effect", "kind": "confusable", "explanation": "« affect » est un verbe (influer sur), « effect » est un nom (un effet).", "items": [
+    {"en": "affect", "fr": "influer sur", "sentence": "The strike will {affect} our deliveries."},
+    {"en": "effect", "fr": "effet", "sentence": "The new policy had a positive {effect} on sales."}]},
+  {"id": "rise-raise", "kind": "confusable", "explanation": "« rise » s'emploie sans complément (les prix montent), « raise » a un complément (on augmente quelque chose).", "items": [
+    {"en": "rise", "fr": "augmenter, monter (tout seul)", "sentence": "Prices {rise} every winter."},
+    {"en": "raise", "fr": "augmenter, lever (quelque chose)", "sentence": "The company decided to {raise} its prices."}]},
+  {"id": "lend-borrow", "kind": "confusable", "explanation": "« lend » : prêter (donner pour un temps) ; « borrow » : emprunter (recevoir pour un temps).", "items": [
+    {"en": "lend", "fr": "prêter", "sentence": "Could you {lend} me your laptop for the meeting?"},
+    {"en": "borrow", "fr": "emprunter", "sentence": "May I {borrow} your pen?"}]},
+  {"id": "personal-personnel", "kind": "confusable", "explanation": "« personal » : personnel, privé (adjectif) ; « personnel » : le personnel d'une entreprise (nom).", "items": [
+    {"en": "personal", "fr": "personnel, privé", "sentence": "Do not use the office phone for {personal} calls."},
+    {"en": "personnel", "fr": "le personnel", "sentence": "All {personnel} must complete the safety course."}]},
+  {"id": "actually", "kind": "false-friend", "explanation": "« actually » veut dire « en fait », pas « actuellement » (qui se dit « currently »).", "items": [
+    {"en": "actually", "fr": "en fait", "sentence": "The meeting is {actually} on Tuesday, not Monday."},
+    {"en": "currently", "fr": "actuellement", "sentence": "We are {currently} looking for a new supplier."}]},
+  {"id": "eventually", "kind": "false-friend", "explanation": "« eventually » veut dire « finalement », pas « éventuellement » (qui se dit « possibly »).", "items": [
+    {"en": "eventually", "fr": "finalement, à terme", "sentence": "After long talks, they {eventually} signed the deal."},
+    {"en": "possibly", "fr": "éventuellement", "sentence": "We could {possibly} extend the deadline."}]}
+]

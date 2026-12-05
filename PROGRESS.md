@@ -6,11 +6,11 @@
   Actions identique.
 - App `com.paulfvt.vocabtoeic` : Hilt, Compose, Material 3, navigation à routes typées, écran d'accueil provisoire,
   thèmes clair et sombre provisoires, icône provisoire. Aucune permission.
-- Dépôt public `paulfvt/vocab-toeic`, commits signés avec l'adresse « noreply » de GitHub (pas d'e-mail personnel).
+- Dépôt public `paulfvt/vocab-toeic`, commits faits avec l'adresse « noreply » de GitHub (pas d'e-mail personnel).
 - Vérifié : commande de la CI verte en local (lint : seulement des avertissements de versions plus récentes), l'app
   s'ouvre sur l'émulateur.
 
-## Plan proposé le 5 décembre 2026 (à valider)
+## Plan validé le 5 décembre 2026
 
 Chaque phase se termine par la commande de la CI verte et, à partir de la phase 4, un test sur le téléphone.
 
