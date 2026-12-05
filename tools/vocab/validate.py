@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT.parents[1] / "app" / "src" / "main" / "assets" / "vocab" / "vocab.json"
 
 # Augmenter à chaque modification du vocabulaire : l'app réimporte les mots quand ce numéro change.
-VOCAB_VERSION = 2
+VOCAB_VERSION = 3
 
 POS = {"noun", "verb", "adjective", "adverb", "phrase", "preposition", "conjunction"}
 ID_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
