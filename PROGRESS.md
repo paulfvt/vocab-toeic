@@ -5,14 +5,14 @@
 Fait le 5 décembre 2026, un commit par étape :
 - Format JSON et script `tools/vocab/validate.py` (champs, doublons, trou de la phrase d'exemple qui correspond au
   mot, famille sans 2e bonne réponse, préposition), qui produit `assets/vocab/vocab.json` et `version.txt`.
-- Thèmes Bureau (51 mots), RH (50 mots), Finance (98 mots) , Contrats (89 mots) et Marketing (92 mots), 6 pièges (mots confondus et faux amis).
+- Thèmes Bureau (51 mots), RH (50 mots), Finance (98 mots) , Contrats (89 mots), Marketing (92 mots) et Logistique (87 mots), 6 pièges (mots confondus et faux amis).
 - Base Room v1 : tables du vocabulaire (`theme`, `word`, `word_family`, `trap`, `trap_item`, remplacées à chaque
   nouvelle version) et de la progression (`review_log`, `review_state`, sans clé étrangère vers `word` pour qu'un
   import ne l'efface jamais). Import au lancement si la version du fichier a changé, en une transaction.
 - Vérifié : 2 tests JVM (lecture du fichier embarqué compris), commande de la CI verte, « 101 mots dans 2 thèmes »
   affiché sur l'émulateur.
 
-Reste : les 5 autres thèmes (logistique, voyages, restauration, santé, immobilier)
+Reste : les 4 autres thèmes (voyages, restauration, santé, immobilier)
 et une trentaine de pièges, pour atteindre environ 1 000 mots (décision du 5 décembre).
 
 ## Phase 0 — Squelette : terminée le 5 décembre 2026
