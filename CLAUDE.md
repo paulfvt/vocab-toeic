@@ -1,0 +1,35 @@
+# App de vocabulaire TOEIC — règles du projet
+
+App Android personnelle de révision quotidienne du vocabulaire TOEIC, hors ligne, sans compte.
+Référence fonctionnelle : [docs/cahier-des-charges.md](docs/cahier-des-charges.md). Avancement : [PROGRESS.md](PROGRESS.md).
+Projet frère : LiftApp (dossier voisin `../liftapp`), dont on reprend la stack, l'organisation et les règles.
+
+Le développeur connaît Android grâce à LiftApp mais reste débutant : explique chaque choix technique non évident en
+une ou deux phrases. En cas d'ambiguïté ou de point non couvert, pose la question au lieu d'inventer une règle métier.
+
+## Stack
+
+- Kotlin, Jetpack Compose, Material 3, Navigation Compose (routes typées), Room, DataStore, Hilt (KSP, jamais kapt).
+- AGP 9 avec Kotlin intégré, versions alignées sur le catalogue de LiftApp. minSdk 26, targetSdk 36.
+- Pas de permission internet. Interface en français, textes dans `strings.xml`.
+
+## Règles non négociables
+
+- Domaine en Kotlin pur, testé avec les cas limites (SM-2, séance du jour, mauvais choix, réponses écrites, streak).
+- Migrations Room exportées et testées, `fallbackToDestructiveMigration()` interdit.
+- Le vocabulaire se modifie dans `tools/vocab/` puis passe par le script de validation ; identifiants de mots stables.
+- `review_log` est la source de vérité, `review_state` un cache recalculable.
+- Pas de nouvelle dépendance sans l'expliquer et demander validation.
+- Accessibilité : descriptions pour les lecteurs d'écran, zones tactiles de 48 dp, thèmes clair et sombre.
+- Noms en anglais, commentaires en français sur les parties non évidentes, pas de code mort.
+- `./gradlew ktlintCheck lintDebug testDebugUnitTest assembleDebug` doit passer.
+
+## Décisions prises avec le développeur
+
+- (5 décembre 2026) Android natif sur le modèle de LiftApp.
+- (5 décembre 2026) Nom « Vocab TOEIC », identifiant `com.paulfvt.vocabtoeic`. README : mention « projet personnel,
+  non affilié à ETS » (TOEIC est une marque d'ETS).
+- (5 décembre 2026) Dépôt GitHub public : aucune info personnelle dans ce qui est versionné (chemins locaux, nom
+  d'utilisateur Windows, modèle de téléphone, e-mail, clés de signature). Clés et `local.properties` hors Git.
+- (5 décembre 2026) Modes de la V1 : flashcards, paires à relier, écriture, phrase à trou (Part 5), bonne forme
+  (familles de mots), mots piégeux et faux amis, prépositions. Audio reporté après la V1.

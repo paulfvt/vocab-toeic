@@ -1,0 +1,19 @@
+# Avancement
+
+## Plan proposé le 5 décembre 2026 (à valider)
+
+Chaque phase se termine par la commande de la CI verte et, à partir de la phase 4, un test sur le téléphone.
+
+| Phase | Contenu | Vérification |
+|---|---|---|
+| 0. Squelette | Projet Gradle copié de LiftApp (catalogue de versions, ktlint, CI), Compose, Hilt, navigation vide, dépôt Git | `assembleDebug` et CI verts, l'app s'ouvre sur l'émulateur |
+| 1. Vocabulaire | Format JSON, script de validation dans `tools/vocab/`, 800 mots en 10 thèmes, import Room au lancement | Script sans erreur, test d'import, nombre de mots en base |
+| 2. Domaine | SM-2, séance du jour, choix des modes, mauvais choix des QCM, comparaison des réponses écrites, streak | Tests unitaires, cas limites compris (absence de 10 jours, changement de jour à minuit, thème sans famille) |
+| 3. Design | Guide de style HTML (couleurs, typo, cartes d'exercice) et maquettes des écrans de séance | Validé par le développeur |
+| 4. Séance, socle | Écran de séance, flashcard, paires, écriture, fin de séance | Test sur le téléphone |
+| 5. Séance, TOEIC | Phrase à trou, bonne forme, mots piégeux, préposition | Test sur le téléphone |
+| 6. Accueil et bibliothèque | Accueil, streak, thèmes, fiche d'un mot, recherche, statistiques | Test sur le téléphone |
+| 7. Réglages et rappel | Réglages, notification quotidienne, sauvegarde et restauration | Test sur le téléphone |
+| 8. Version 1.0 | APK signé, README avec captures, release GitHub | Installé sur le téléphone |
+
+Décidé le 5 décembre 2026 : nom « Vocab TOEIC », identifiant `com.paulfvt.vocabtoeic`, dépôt GitHub public.
