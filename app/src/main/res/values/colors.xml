@@ -2,5 +2,5 @@
 <resources>
     <!-- Fond de la fenêtre avant l'affichage de Compose, aligné sur le fond du thème clair. -->
     <color name="window_background">#FFF8F9FB</color>
-    <color name="launcher_background">#FF1E3A8A</color>
+    <color name="launcher_background">#FF1F3A5F</color>
 </resources>

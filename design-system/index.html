@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocab TOEIC — guide de style « Papier & encre »</title>
+<style>
+  :root {
+    --paper: #F7F5F0; --surface: #FFFFFF; --surface-2: #EFEBE3; --ink: #1B1F2A; --ink-2: #5B6070;
+    --line: #DAD5CB; --primary: #1F3A5F; --on-primary: #FFFFFF; --brass: #A87A2E;
+    --success: #2E7D5B; --success-bg: #E3F1EA; --error: #B3261E; --error-bg: #FBE7E5;
+  }
+  .dark {
+    --paper: #121417; --surface: #1A1D22; --surface-2: #23272E; --ink: #ECE8E1; --ink-2: #A3A7B0;
+    --line: #33373F; --primary: #9DB7DB; --on-primary: #0E1B2E; --brass: #D9B068;
+    --success: #6CC79A; --success-bg: #173327; --error: #F2B8B5; --error-bg: #3A1D1B;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Roboto, "Segoe UI", system-ui, sans-serif; background: #E9E6DF; color: #1B1F2A; }
+  header { padding: 40px 48px 8px; max-width: 1200px; margin: auto; }
+  h1 { font-family: "Noto Serif", Georgia, serif; font-weight: 500; font-size: 36px; margin: 0 0 8px; }
+  h2 { font-family: "Noto Serif", Georgia, serif; font-weight: 500; font-size: 24px; margin: 40px 0 16px; }
+  section { max-width: 1200px; margin: auto; padding: 0 48px 24px; }
+  p.lead { color: #5B6070; max-width: 720px; line-height: 1.5; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .swatch { border-radius: 12px; overflow: hidden; border: 1px solid #DAD5CB; background: #fff; font-size: 12px; }
+  .swatch div { height: 64px; }
+  .swatch span { display: block; padding: 8px 10px; }
+  .phones { display: flex; flex-wrap: wrap; gap: 28px; }
+  .phone { width: 300px; height: 620px; border-radius: 32px; background: var(--paper); color: var(--ink);
+    border: 8px solid #2A2D33; padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+  .label { font-size: 12px; color: #5B6070; margin-top: 8px; text-align: center; width: 300px; }
+  .serif { font-family: "Noto Serif", Georgia, serif; }
+  .over { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .btn { background: var(--primary); color: var(--on-primary); border-radius: 12px; height: 52px; display: flex;
+    align-items: center; justify-content: center; font-weight: 500; letter-spacing: .02em; }
+  .btn.ghost { background: transparent; color: var(--primary); border: 1px solid var(--line); }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 12px;
+    height: 52px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .tile.sel { border-color: var(--primary); color: var(--primary); }
+  .tile.ok { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+  .tile.ko { background: var(--error-bg); border-color: var(--error); color: var(--error); }
+  .tile.done { opacity: .35; }
+  .bar { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--primary); }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .big { font-size: 34px; line-height: 1.1; }
+  .muted { color: var(--ink-2); }
+  .gap { display: inline-block; min-width: 70px; border-bottom: 2px solid var(--primary); }
+  .streak { color: var(--brass); font-weight: 600; }
+  .field { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; height: 52px;
+    display: flex; align-items: center; padding: 0 14px; font-size: 17px; }
+  .feedback { border-radius: 16px; padding: 14px; background: var(--success-bg); color: var(--success); }
+  .feedback.ko { background: var(--error-bg); color: var(--error); }
+  ul.rules { line-height: 1.7; color: #3B4050; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vocab TOEIC — « Papier &amp; encre »</h1>
+  <p class="lead">Un carnet de vocabulaire plutôt qu'un jeu : fond papier, encre bleu nuit, mots en serif comme dans un
+  dictionnaire, une seule couleur vive (le laiton) réservée à la streak. Le vert et le rouge n'apparaissent que pour la
+  correction. Choisi le 6 décembre 2026 pendant la boucle autonome, à valider par le développeur.</p>
+</header>
+
+<section>
+  <h2>Couleurs</h2>
+  <div class="swatches">
+    <div class="swatch"><div style="background:#F7F5F0"></div><span>Papier · fond<br>#F7F5F0 / #121417</span></div>
+    <div class="swatch"><div style="background:#FFFFFF"></div><span>Surface · cartes<br>#FFFFFF / #1A1D22</span></div>
+    <div class="swatch"><div style="background:#1B1F2A"></div><span>Encre · texte<br>#1B1F2A / #ECE8E1</span></div>
+    <div class="swatch"><div style="background:#1F3A5F"></div><span>Bleu nuit · actions<br>#1F3A5F / #9DB7DB</span></div>
+    <div class="swatch"><div style="background:#A87A2E"></div><span>Laiton · streak<br>#A87A2E / #D9B068</span></div>
+    <div class="swatch"><div style="background:#2E7D5B"></div><span>Juste<br>#2E7D5B / #6CC79A</span></div>
+    <div class="swatch"><div style="background:#B3261E"></div><span>Faux<br>#B3261E / #F2B8B5</span></div>
+    <div class="swatch"><div style="background:#DAD5CB"></div><span>Filet · contours<br>#DAD5CB / #33373F</span></div>
+  </div>
+
+  <h2>Règles</h2>
+  <ul class="rules">
+    <li>Typographie : les mots anglais et les titres en <span class="serif">Noto Serif</span> (police serif d'Android,
+      rien à embarquer), le reste en Roboto. Mot d'une flashcard : 40 sp ; titres : 28 sp ; corps : 16 sp.</li>
+    <li>Formes : cartes 16 dp, boutons et tuiles 12 dp. Contour fin (1 dp) partout ; les tuiles cliquables ont un
+      rebord de 3 dp en bas pour se lire comme des touches.</li>
+    <li>Un seul bouton plein par écran (l'action principale). Les autres sont en contour.</li>
+    <li>Pas d'ombre portée, pas de dégradé. L'espace blanc fait la hiérarchie : marges de 20 dp, 12 dp entre éléments.</li>
+    <li>Correction : la tuile juste passe en vert, la fausse tremble puis passe en rouge ; un bandeau en bas donne la
+      bonne réponse et la phrase d'exemple. Toujours un texte en plus de la couleur (accessibilité).</li>
+    <li>Zones tactiles d'au moins 48 dp (tuiles et boutons : 52 dp).</li>
+  </ul>
+
+  <h2>Écrans</h2>
+  <div class="phones">
+    <div>
+      <div class="phone">
+        <div class="over">Samedi 6 décembre</div>
+        <div class="serif" style="font-size:28px">Bonjour</div>
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <div><div class="streak serif" style="font-size:40px">12</div><div class="over">jours d'affilée</div></div>
+            <div class="muted" style="text-align:right;font-size:13px">L M M J V <b class="streak">S</b> D</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="over">Séance du jour</div>
+          <div class="serif" style="font-size:22px;margin:6px 0">24 révisions · 10 nouveaux</div>
+          <div class="muted" style="font-size:13px;margin-bottom:12px">Environ 9 minutes</div>
+          <div class="btn">Commencer</div>
+        </div>
+        <div class="card row" style="justify-content:space-between">
+          <div><div class="over">Maîtrisés</div><div class="serif" style="font-size:22px">186 / 992</div></div>
+          <div class="muted">›</div>
+        </div>
+      </div>
+      <div class="label">Accueil</div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="row"><span class="muted">✕</span><div class="bar" style="flex:1"><i style="width:35%"></i></div></div>
+        <div class="over" style="margin-top:12px">Nouveau mot · Finance</div>
+        <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:10px">
+          <div class="serif big">reimburse</div>
+          <div class="muted">verbe</div>
+          <div style="height:1px;background:var(--line);margin:12px 0"></div>
+          <div style="font-size:20px">rembourser</div>
+          <div class="muted serif" style="font-style:italic;font-size:14px">« The company will reimburse your hotel costs. »</div>
+        </div>
+        <div class="grid2" style="grid-template-columns:repeat(4,1fr);gap:6px">
+          <div class="tile" style="font-size:12px">À revoir</div><div class="tile" style="font-size:12px">Difficile</div>
+          <div class="tile sel" style="font-size:12px">Bien</div><div class="tile" style="font-size:12px">Facile</div>
+        </div>
+      </div>
+      <div class="label">Flashcard (verso)</div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="row"><span class="muted">✕</span><div class="bar" style="flex:1"><i style="width:50%"></i></div></div>
+        <div class="serif" style="font-size:24px;margin:12px 0">Relie les paires</div>
+        <div class="grid2">
+          <div class="tile done">invoice</div><div class="tile done">facture</div>
+          <div class="tile sel">deadline</div><div class="tile">fournisseur</div>
+          <div class="tile">supplier</div><div class="tile ko">poste</div>
+          <div class="tile">extension</div><div class="tile">date limite</div>
+          <div class="tile">warehouse</div><div class="tile">entrepôt</div>
+        </div>
+      </div>
+      <div class="label">Paires à relier</div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="row"><span class="muted">✕</span><div class="bar" style="flex:1"><i style="width:62%"></i></div></div>
+        <div class="over" style="margin-top:12px">Complète la phrase</div>
+        <div class="serif" style="font-size:20px;line-height:1.5">The firm offers a 10 percent discount to all
+          <span class="gap">&nbsp;</span> who sign up before May.</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+          <div class="tile">subscribe</div><div class="tile ok">subscribers</div>
+          <div class="tile">subscription</div><div class="tile">subscribed</div>
+        </div>
+        <div style="flex:1"></div>
+        <div class="feedback"><b>Juste !</b> « subscribers » : nom au pluriel après « all ».</div>
+        <div class="btn">Continuer</div>
+      </div>
+      <div class="label">Phrase à trou (Part 5)</div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="row"><span class="muted">✕</span><div class="bar" style="flex:1"><i style="width:80%"></i></div></div>
+        <div class="over" style="margin-top:12px">Écris le mot anglais</div>
+        <div class="serif" style="font-size:28px">date limite, échéance</div>
+        <div class="field">deadlin|</div>
+        <div class="muted" style="font-size:13px">Indice : d _ _ _ _ _ _ _</div>
+        <div style="flex:1"></div>
+        <div class="feedback ko"><b>Presque !</b> Il manque une lettre : <b>deadline</b></div>
+        <div class="btn">Continuer</div>
+      </div>
+      <div class="label">Écriture</div>
+    </div>
+
+    <div class="dark">
+      <div class="phone">
+        <div class="over" style="margin-top:40px;text-align:center">Séance terminée</div>
+        <div class="serif" style="font-size:56px;text-align:center">34 / 38</div>
+        <div class="muted" style="text-align:center">réponses justes</div>
+        <div class="card" style="text-align:center">
+          <span class="streak serif" style="font-size:28px">13</span> <span class="muted">jours d'affilée</span>
+        </div>
+        <div class="card"><div class="over">Nouveaux mots maîtrisés</div>
+          <div class="serif" style="margin-top:6px">invoice · deadline · warehouse</div></div>
+        <div style="flex:1"></div>
+        <div class="btn">Terminer</div>
+      </div>
+      <div class="label">Fin de séance (thème sombre)</div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

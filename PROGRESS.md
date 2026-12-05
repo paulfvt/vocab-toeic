@@ -1,5 +1,14 @@
 # Avancement
 
+## Phase 3 — Design : terminée le 6 décembre 2026 (choisi sans validation, à relire)
+
+- Guide de style « Papier & encre » dans `design-system/index.html` : couleurs clair et sombre, règles et maquettes
+  de six écrans (accueil, flashcard, paires, phrase à trou, écriture, fin de séance).
+- Fond papier, encre bleu nuit pour les actions, laiton réservé à la streak, vert et rouge seulement pour la
+  correction. Mots et titres en serif (Noto Serif fournie par Android, aucune police embarquée).
+- Thème Compose (`core/designsystem/theme`) et premiers composants : boutons principal et secondaire, tuile de
+  choix (sélectionnée, juste, fausse avec tremblement, faite) avec état lu par les lecteurs d'écran, surtitre.
+
 ## Phase 2 — Domaine : terminée le 6 décembre 2026
 
 Kotlin pur, sans Android, 49 tests JVM (un commit par étape) :
