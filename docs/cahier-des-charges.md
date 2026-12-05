@@ -30,7 +30,7 @@ Reprise de LiftApp pour réutiliser ce qui est déjà maîtrisé :
 
 ### 4.1 Vocabulaire embarqué
 
-- Environ 800 mots et expressions, rédigés pour l'app (pas de liste tierce, donc pas de licence à gérer).
+- Environ 1 000 mots et expressions, rédigés pour l'app (pas de liste tierce, donc pas de licence à gérer).
 - 10 thèmes TOEIC : bureau et communication, ressources humaines, finance et comptabilité, contrats et juridique,
   marketing et ventes, production et logistique, voyages et transports, restauration et événements,
   santé et assurances, immobilier et locaux.
@@ -39,6 +39,14 @@ Reprise de LiftApp pour réutiliser ce qui est déjà maîtrisé :
   traduction, et selon le mot : famille de mots, mots qu'on confond, préposition associée, synonymes.
 - Source unique : des fichiers JSON dans `tools/vocab/`, validés par un script (champs obligatoires, doublons,
   phrase d'exemple qui contient bien le mot), puis copiés dans `assets/` et importés au lancement.
+
+### 4.1 bis Mots personnels
+
+- L'utilisateur peut ajouter ses propres mots : anglais, nature, traduction(s), thème, et en option une phrase
+  d'exemple avec le mot entre accolades (sans phrase, le mot ne sert ni aux phrases à trou ni aux paires de contexte).
+- Doublon refusé : si le mot anglais existe déjà (embarqué ou ajouté), une fois normalisé (casse, espaces, accents),
+  l'app répond qu'il est déjà présent et propose d'ouvrir sa fiche.
+- Les mots personnels se modifient et se suppriment ; ils sont dans une table à part, jamais touchée par l'import.
 
 ### 4.2 Répétition espacée
 
@@ -100,7 +108,7 @@ Après chaque réponse : correction immédiate, bonne réponse et phrase d'exemp
 
 - Audio : dictée et « écoute et choisis » avec la synthèse vocale d'Android (hors ligne).
 - Synonymes et paraphrases (Part 7), collocations au-delà des prépositions.
-- Widget « mot du jour », ajout de ses propres mots, simulation chronométrée de Part 5.
+- Widget « mot du jour », simulation chronométrée de Part 5.
 
 ## 6. Architecture
 

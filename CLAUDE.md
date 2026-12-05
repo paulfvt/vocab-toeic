@@ -33,3 +33,11 @@ une ou deux phrases. En cas d'ambiguïté ou de point non couvert, pose la quest
   d'utilisateur Windows, modèle de téléphone, e-mail, clés de signature). Clés et `local.properties` hors Git.
 - (5 décembre 2026) Modes de la V1 : flashcards, paires à relier, écriture, phrase à trou (Part 5), bonne forme
   (familles de mots), mots piégeux et faux amis, prépositions. Audio reporté après la V1.
+- (5 décembre 2026) Environ 1 000 mots (une centaine par thème) et une quarantaine de pièges.
+- (5 décembre 2026) Ajout de ses propres mots dans la V1 (table à part, jamais touchée par l'import). Doublon
+  refusé avec un message « déjà présent » : même mot anglais une fois normalisé (casse, espaces, accents), qu'il
+  soit embarqué ou ajouté. Si une mise à jour du vocabulaire apporte un mot déjà ajouté à la main, le mot personnel
+  est gardé (avec sa progression) et le mot embarqué est ignoré.
+- (5 décembre 2026) Travail en boucle autonome : design choisi sans validation préalable, style épuré mais classe ;
+  vérifications sur l'émulateur, tests sur le téléphone notés dans `PROGRESS.md` pour plus tard ; arrêt avant la
+  signature de la release (clé et mots de passe faits par le développeur).
