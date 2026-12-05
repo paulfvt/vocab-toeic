@@ -42,9 +42,10 @@ class SessionPlanner(
             .sortedBy { it.level }
             .take((settings.newWordsPerDay - newToday).coerceAtLeast(0))
 
+        // Pièges en fin de séance : le premier jour, on commence par les nouveaux mots.
         return reviewExercises(due, states, random) +
-            trapExercises(states, firstSeenToday, today, settings, random) +
-            newWordExercises(newWords, random)
+            newWordExercises(newWords, random) +
+            trapExercises(states, firstSeenToday, today, settings, random)
     }
 
     // Entraînement libre sur un thème : les mots les plus fragiles d'abord, plus quelques nouveaux.
@@ -130,8 +131,8 @@ class SessionPlanner(
         Kind.FLASHCARD, Kind.PAIRS -> null
     } ?: Exercise.Flashcard(word, random.nextBoolean())
 
-    // Groupes de paires à relier sans ambiguïté : pas deux fois le même mot anglais ni la même traduction affichée
-    // dans un groupe (« applicant » et « candidate » se traduisent tous deux par « candidat »). Les mots qui restent
+    // Groupes de paires à relier sans ambiguïté : pas deux fois le même mot anglais ni deux mots qui partagent une
+    // traduction dans un groupe (« applicant » et « candidate » se traduisent tous deux par « candidat »). Les mots qui restent
     // (groupe de moins de 3) sont renvoyés à part.
     internal fun groupPairs(candidates: List<VocabWord>): Pair<List<Exercise.Pairs>, List<VocabWord>> {
         val groups = mutableListOf<MutableList<VocabWord>>()
@@ -145,9 +146,12 @@ class SessionPlanner(
         return complete.map { Exercise.Pairs(it) } to tooSmall.flatten()
     }
 
+    // Deux mots en conflit : même mot anglais, ou une traduction en commun (« agreement » : accord, contrat ;
+    // « contract » : contrat) qui rendrait l'association ambiguë.
     private fun conflicts(a: VocabWord, b: VocabWord): Boolean =
         normalizeForComparison(a.english) == normalizeForComparison(b.english) ||
-            normalizeForComparison(a.translations.first()) == normalizeForComparison(b.translations.first())
+            a.translations.map(::normalizeForComparison).intersect(b.translations.map(::normalizeForComparison).toSet())
+                .isNotEmpty()
 
     private enum class Kind { FLASHCARD, PAIRS, WRITING, GAP_FILL, WORD_FORM, PREPOSITION }
 

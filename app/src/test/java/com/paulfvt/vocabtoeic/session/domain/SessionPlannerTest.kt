@@ -133,6 +133,21 @@ class SessionPlannerTest {
     }
 
     @Test
+    fun `pairs never mix two words sharing any translation`() {
+        val agreement = word("agreement").copy(translations = listOf("accord", "contrat"))
+        val contract = word("contract", translation = "contrat")
+        val others = (1..3).map { word("o$it") }
+        val (pairs, _) = SessionPlanner(emptyList(), emptyList()).groupPairs(listOf(agreement, contract) + others)
+        pairs.forEach { group -> assertTrue(!(agreement in group.words && contract in group.words)) }
+    }
+
+    @Test
+    fun `traps come after the new words`() {
+        val session = planner.dailySession(emptyMap(), emptySet(), today, PlanSettings(newWordsPerDay = 5), Random(1))
+        assertTrue(session.last() is Exercise.TrapChoice)
+    }
+
+    @Test
     fun `groups smaller than three are returned as leftovers`() {
         val (pairs, leftovers) = SessionPlanner(emptyList(), emptyList()).groupPairs(listOf(word("a"), word("b")))
         assertTrue(pairs.isEmpty())

@@ -33,6 +33,8 @@ const val DATABASE_VERSION = 1
 abstract class VocabDatabase : RoomDatabase() {
     abstract fun vocabDao(): VocabDao
 
+    abstract fun reviewDao(): ReviewDao
+
     companion object {
         fun build(context: Context): VocabDatabase =
             Room.databaseBuilder(context, VocabDatabase::class.java, "vocab.db").build()

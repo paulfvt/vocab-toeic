@@ -47,4 +47,23 @@ interface VocabDao {
 
     @Insert
     suspend fun insertTrapItems(items: List<TrapItemEntity>)
+
+    @Query("SELECT * FROM theme ORDER BY position")
+    suspend fun getThemes(): List<ThemeEntity>
+
+    @Query("SELECT * FROM theme ORDER BY position")
+    fun observeThemes(): Flow<List<ThemeEntity>>
+
+    // Ordre du vocabulaire : thème par thème, puis dans l'ordre du fichier (rowid = ordre d'insertion).
+    @Query("SELECT word.* FROM word JOIN theme ON theme.id = word.themeId ORDER BY theme.position, word.rowid")
+    suspend fun getWords(): List<WordEntity>
+
+    @Query("SELECT * FROM word_family ORDER BY wordId, position")
+    suspend fun getWordFamilies(): List<WordFamilyEntity>
+
+    @Query("SELECT * FROM trap ORDER BY rowid")
+    suspend fun getTraps(): List<TrapEntity>
+
+    @Query("SELECT * FROM trap_item ORDER BY trapId, position")
+    suspend fun getTrapItems(): List<TrapItemEntity>
 }

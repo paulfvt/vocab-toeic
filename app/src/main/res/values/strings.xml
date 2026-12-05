@@ -2,7 +2,8 @@
 <resources>
     <string name="app_name">Vocab TOEIC</string>
     <string name="home_title">Vocab TOEIC</string>
-    <string name="home_placeholder">Ta séance du jour arrive bientôt.</string>
+    <string name="home_placeholder">Accueil complet à venir (phase 6).</string>
+    <string name="home_start">Commencer la séance</string>
     <!-- %1$d : nombre de mots, %2$d : nombre de thèmes. -->
     <plurals name="home_word_count">
         <item quantity="one">%1$d mot dans %2$d thèmes</item>

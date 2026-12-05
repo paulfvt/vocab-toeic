@@ -17,9 +17,10 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.paulfvt.vocabtoeic.R
+import com.paulfvt.vocabtoeic.core.designsystem.component.PrimaryButton
 
 @Composable
-fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
+fun HomeScreen(onStartSession: () -> Unit, viewModel: HomeViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     Scaffold { padding ->
         Column(
@@ -36,8 +37,9 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel()) {
             Text(
                 stringResource(R.string.home_placeholder),
                 style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(top = 4.dp)
+                modifier = Modifier.padding(top = 4.dp, bottom = 32.dp)
             )
+            PrimaryButton(stringResource(R.string.home_start), onStartSession)
         }
     }
 }

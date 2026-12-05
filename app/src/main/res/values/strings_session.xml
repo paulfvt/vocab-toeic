@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="session_close">Quitter la séance</string>
+    <string name="session_progress">Progression de la séance</string>
+    <string name="session_continue">Continuer</string>
+    <string name="session_check">Vérifier</string>
+    <string name="session_nothing_title">Séance du jour terminée</string>
+    <string name="session_nothing_body">Tu as tout révisé pour aujourd\'hui. Reviens demain pour la suite.</string>
+    <string name="session_back_home">Retour à l\'accueil</string>
+
+    <string name="flashcard_new_word">Nouveau mot</string>
+    <string name="flashcard_review">Révision</string>
+    <string name="flashcard_flip">Voir la réponse</string>
+    <string name="flashcard_again">À revoir</string>
+    <string name="flashcard_hard">Difficile</string>
+    <string name="flashcard_good">Bien</string>
+    <string name="flashcard_easy">Facile</string>
+
+    <string name="pairs_title">Relie les paires</string>
+    <string name="tile_selected">sélectionné</string>
+    <string name="tile_correct">juste</string>
+    <string name="tile_wrong">faux</string>
+    <string name="tile_done">trouvé</string>
+
+    <string name="writing_overline">Écris le mot anglais</string>
+    <string name="writing_field">Ta réponse</string>
+    <string name="writing_hint">Indice</string>
+    <string name="writing_more_hint">Autre indice</string>
+    <string name="writing_hint_label">Indice : %1$s</string>
+    <string name="writing_almost">Presque ! Une faute de frappe : %1$s</string>
+
+    <string name="choice_gap_fill">Complète la phrase</string>
+    <string name="choice_word_form">Choisis la bonne forme</string>
+    <string name="choice_preposition">Quelle préposition ?</string>
+    <string name="choice_confusable">Mot piégeux</string>
+    <string name="choice_false_friend">Faux ami</string>
+    <string name="choice_blank">trou à compléter</string>
+
+    <string name="feedback_correct">Juste !</string>
+    <string name="feedback_wrong">Pas tout à fait. La réponse : %1$s</string>
+
+    <string name="finished_overline">Séance terminée</string>
+    <string name="finished_score">%1$d / %2$d</string>
+    <string name="finished_score_label">réponses justes</string>
+    <string name="finished_mastered">Nouveaux mots maîtrisés</string>
+    <string name="finished_done">Terminer</string>
+    <plurals name="streak_days">
+        <item quantity="one">jour d\'affilée</item>
+        <item quantity="many">jours d\'affilée</item>
+        <item quantity="other">jours d\'affilée</item>
+    </plurals>
+
+    <string name="pos_noun">nom</string>
+    <string name="pos_verb">verbe</string>
+    <string name="pos_adjective">adjectif</string>
+    <string name="pos_adverb">adverbe</string>
+    <string name="pos_phrase">expression</string>
+    <string name="pos_preposition">préposition</string>
+    <string name="pos_conjunction">conjonction</string>
+</resources>

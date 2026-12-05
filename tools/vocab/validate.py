@@ -14,7 +14,10 @@ ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT.parents[1] / "app" / "src" / "main" / "assets" / "vocab" / "vocab.json"
 
 # Augmenter à chaque modification du vocabulaire : l'app réimporte les mots quand ce numéro change.
-VOCAB_VERSION = 12
+VOCAB_VERSION = 13
+
+# Ordre des thèmes dans l'app : les nouveaux mots arrivent dans cet ordre, du quotidien du bureau au plus technique.
+THEME_ORDER = ["office", "hr", "finance", "marketing", "logistics", "travel", "dining", "contracts", "health", "property"]
 
 POS = {"noun", "verb", "adjective", "adverb", "phrase", "preposition", "conjunction"}
 ID_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -60,6 +63,10 @@ def check_word(where: str, word: dict) -> None:
     else:
         for translation in fr:
             check_text(where, translation, "fr")
+            # Une traduction par élément : « accord, contrat » doit être ["accord", "contrat"], sinon les paires
+            # à relier affichent les deux et deviennent ambiguës.
+            if isinstance(translation, str) and "," in re.sub(r"\([^)]*\)", "", translation):
+                error(where, f"« {translation} » : une traduction par élément de « fr », sans virgule")
     if word.get("level") not in (1, 2, 3):
         error(where, "« level » doit valoir 1, 2 ou 3")
 
@@ -143,7 +150,8 @@ def main() -> int:
     themes = []
     seen_ids: dict[str, str] = {}
     seen_words: dict[tuple[str, str], str] = {}
-    for path in sorted((ROOT / "themes").glob("*.json")):
+    paths = sorted((ROOT / "themes").glob("*.json"), key=lambda p: THEME_ORDER.index(p.stem) if p.stem in THEME_ORDER else 99)
+    for path in paths:
         data = json.loads(path.read_text(encoding="utf-8"))
         theme = data.get("theme", {})
         if theme.keys() != {"id", "name"} or not ID_PATTERN.match(str(theme.get("id"))):

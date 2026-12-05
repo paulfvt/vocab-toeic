@@ -1,5 +1,23 @@
 # Avancement
 
+## Phases 4 et 5 — Séance : terminées le 6 décembre 2026 (à tester sur le téléphone)
+
+- Données : `SessionRepository` (vocabulaire depuis Room, états, réponse enregistrée dans `review_log` puis état du
+  mot recalculé depuis tout son historique, jours de séance terminée dans DataStore pour la streak), horloge
+  injectée. Réglages de séance dans DataStore (`SettingsRepository`), sans écran pour l'instant.
+- Écran de séance : barre de progression, croix pour quitter (les réponses déjà données restent enregistrées).
+  Exercices : flashcard (retourner puis À revoir / Difficile / Bien / Facile), paires à relier (erreur = les deux
+  tuiles tremblent en rouge), écriture (deux indices, correction tolérante), phrase à trou, bonne forme,
+  préposition, piège avec son explication. Fin de séance : score, streak, mots passés maîtrisés.
+- Accueil provisoire avec « Commencer la séance » (le vrai accueil arrive en phase 6).
+- Corrigé en testant : traductions séparées (266 mots avaient « accord, contrat » en une seule chaîne, ce qui
+  rendait les paires ambiguës ; le script le refuse désormais), paires sans deux mots qui partagent une traduction,
+  pièges en fin de séance, thèmes dans l'ordre Bureau → Immobilier.
+- Vérifié sur l'émulateur : séance complète du premier jour (flashcards puis paires, piège raté puis reproposé),
+  phrase à trou, écriture avec indice et faute, réponse « Memo » acceptée pour « memo ». L'émulateur a manqué de
+  mémoire une fois (ANR au démarrage à froid, pas de blocage dans le code : relancée, l'app répond).
+- À tester sur le téléphone : saisie au clavier réel, tremblement et couleurs, thème clair.
+
 ## Phase 3 — Design : terminée le 6 décembre 2026 (choisi sans validation, à relire)
 
 - Guide de style « Papier & encre » dans `design-system/index.html` : couleurs clair et sombre, règles et maquettes
