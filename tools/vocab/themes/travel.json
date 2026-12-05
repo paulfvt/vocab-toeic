@@ -84,6 +84,24 @@
     {"id": "conveniently", "en": "conveniently", "pos": "adverb", "fr": ["commodément, idéalement"], "level": 2, "example": {"en": "The office is {conveniently} located near the subway.", "fr": "Le bureau est idéalement situé près du métro."}, "family": [{"en": "convenient", "pos": "adjective"}, {"en": "convenience", "pos": "noun"}]},
     {"id": "crowded", "en": "crowded", "pos": "adjective", "fr": ["bondé"], "level": 1, "example": {"en": "The trains are {crowded} during rush hour.", "fr": "Les trains sont bondés aux heures de pointe."}},
     {"id": "rush-hour", "en": "rush hour", "pos": "noun", "fr": ["heure de pointe"], "level": 1, "example": {"en": "Avoid driving during {rush hour}.", "fr": "Évite de conduire aux heures de pointe."}},
-    {"id": "schedule-n", "en": "schedule", "pos": "noun", "fr": ["horaires, planning"], "level": 1, "example": {"en": "The bus {schedule} changes in summer.", "fr": "Les horaires de bus changent en été."}}
+    {"id": "schedule-n", "en": "schedule", "pos": "noun", "fr": ["horaires, planning"], "level": 1, "example": {"en": "The bus {schedule} changes in summer.", "fr": "Les horaires de bus changent en été."}},
+    {"id": "airline", "en": "airline", "pos": "noun", "fr": ["compagnie aérienne"], "level": 1, "example": {"en": "The {airline} lost my suitcase.", "fr": "La compagnie aérienne a perdu ma valise."}},
+    {"id": "suitcase", "en": "suitcase", "pos": "noun", "fr": ["valise"], "level": 1, "example": {"en": "My {suitcase} is too heavy.", "fr": "Ma valise est trop lourde."}},
+    {"id": "security-check", "en": "security check", "pos": "noun", "fr": ["contrôle de sécurité"], "level": 2, "example": {"en": "There was a long line at the {security check}.", "fr": "Il y avait une longue file au contrôle de sécurité."}},
+    {"id": "take-off", "en": "take off", "pos": "verb", "fr": ["décoller"], "level": 1, "example": {"en": "The plane will {take off} in ten minutes.", "fr": "L'avion va décoller dans dix minutes."}},
+    {"id": "land", "en": "land", "pos": "verb", "fr": ["atterrir"], "level": 1, "example": {"en": "We {landed} in Madrid at noon.", "fr": "Nous avons atterri à Madrid à midi."}},
+    {"id": "landing", "en": "landing", "pos": "noun", "fr": ["atterrissage"], "level": 2, "example": {"en": "The {landing} was smooth.", "fr": "L'atterrissage s'est bien passé."}, "family": [{"en": "land", "pos": "verb"}, {"en": "landed", "pos": "adjective"}]},
+    {"id": "pilot", "en": "pilot", "pos": "noun", "fr": ["pilote"], "level": 1, "example": {"en": "The {pilot} announced a short delay.", "fr": "Le pilote a annoncé un léger retard."}},
+    {"id": "flight-attendant", "en": "flight attendant", "pos": "noun", "fr": ["agent de bord"], "level": 1, "example": {"en": "Ask a {flight attendant} for a blanket.", "fr": "Demande une couverture à un agent de bord."}},
+    {"id": "economy-class", "en": "economy class", "pos": "noun", "fr": ["classe économique"], "level": 1, "example": {"en": "Staff fly {economy class} on short trips.", "fr": "Le personnel voyage en classe économique sur les courts trajets."}},
+    {"id": "window-seat", "en": "window seat", "pos": "noun", "fr": ["place côté hublot"], "level": 1, "example": {"en": "I asked for a {window seat}.", "fr": "J'ai demandé une place côté hublot."}},
+    {"id": "reimbursable", "en": "reimbursable", "pos": "adjective", "fr": ["remboursable"], "level": 3, "example": {"en": "Taxi fares are {reimbursable}.", "fr": "Les frais de taxi sont remboursables."}, "family": [{"en": "reimburse", "pos": "verb"}, {"en": "reimbursement", "pos": "noun"}]},
+    {"id": "shuttle", "en": "shuttle", "pos": "noun", "fr": ["navette"], "level": 2, "example": {"en": "A free {shuttle} runs between the hotel and the airport.", "fr": "Une navette gratuite relie l'hôtel à l'aéroport."}},
+    {"id": "subway", "en": "subway", "pos": "noun", "fr": ["métro"], "level": 1, "example": {"en": "It is faster to take the {subway}.", "fr": "C'est plus rapide de prendre le métro."}},
+    {"id": "pick-up", "en": "pick up", "pos": "verb", "fr": ["aller chercher"], "level": 1, "example": {"en": "A driver will {pick up} the guests at the airport.", "fr": "Un chauffeur ira chercher les invités à l'aéroport."}},
+    {"id": "drop-off", "en": "drop off", "pos": "verb", "fr": ["déposer (quelqu'un)"], "level": 1, "example": {"en": "Can you {drop off} the client at her hotel?", "fr": "Peux-tu déposer la cliente à son hôtel ?"}},
+    {"id": "toll", "en": "toll", "pos": "noun", "fr": ["péage"], "level": 2, "example": {"en": "There is a {toll} on the bridge.", "fr": "Il y a un péage sur le pont."}},
+    {"id": "highway", "en": "highway", "pos": "noun", "fr": ["autoroute"], "level": 1, "example": {"en": "The {highway} was closed for repairs.", "fr": "L'autoroute était fermée pour travaux."}},
+    {"id": "pedestrian", "en": "pedestrian", "pos": "noun", "fr": ["piéton"], "level": 2, "example": {"en": "The street is closed to cars but open to {pedestrians}.", "fr": "La rue est fermée aux voitures mais ouverte aux piétons."}}
   ]
 }

@@ -1,19 +1,19 @@
 # Avancement
 
-## Phase 1 — Vocabulaire : en cours (2 thèmes sur 10)
+## Phase 1 — Vocabulaire : terminée le 6 décembre 2026
 
-Fait le 5 décembre 2026, un commit par étape :
+Un commit par étape (5 et 6 décembre 2026) :
 - Format JSON et script `tools/vocab/validate.py` (champs, doublons, trou de la phrase d'exemple qui correspond au
   mot, famille sans 2e bonne réponse, préposition), qui produit `assets/vocab/vocab.json` et `version.txt`.
-- Thèmes Bureau (104 mots), RH (102 mots), Finance (98 mots), Contrats (89 mots), Marketing (92 mots), Logistique (87 mots), Voyages (84 mots), Restauration (85 mots), Santé (80 mots) et Immobilier (74 mots), 42 pièges (mots confondus et faux amis).
+- 992 mots en 10 thèmes (de 92 à 104 mots chacun), 465 avec leur famille, 80 avec leur préposition, et 42 pièges
+  (mots confondus, faux amis, since/for, despite/although…). Niveaux 1/2/3 répartis dans chaque thème.
 - Base Room v1 : tables du vocabulaire (`theme`, `word`, `word_family`, `trap`, `trap_item`, remplacées à chaque
   nouvelle version) et de la progression (`review_log`, `review_state`, sans clé étrangère vers `word` pour qu'un
   import ne l'efface jamais). Import au lancement si la version du fichier a changé, en une transaction.
-- Vérifié : 2 tests JVM (lecture du fichier embarqué compris), commande de la CI verte, « 101 mots dans 2 thèmes »
-  affiché sur l'émulateur.
-
-Reste : une centaine de mots dans les thèmes les plus courts (895 mots aujourd'hui),
-pour atteindre environ 1 000 mots (décision du 5 décembre).
+- Vérifié : tests JVM (lecture du fichier embarqué compris), commande de la CI verte, import affiché sur
+  l'émulateur.
+- À relire par le développeur quand il en a l'occasion : traductions et phrases d'exemple, rédigées sans relecture
+  humaine.
 
 ## Phase 0 — Squelette : terminée le 5 décembre 2026
 
