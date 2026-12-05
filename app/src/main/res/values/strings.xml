@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vocab TOEIC</string>
+    <string name="home_title">Vocab TOEIC</string>
+    <string name="home_placeholder">Ta séance du jour arrive bientôt.</string>
+</resources>

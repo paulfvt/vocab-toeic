@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 et plus : la progression (base et réglages) suit dans la sauvegarde cloud et le transfert vers un
+     nouveau téléphone. Rien n'est exclu pour l'instant. -->
+<data-extraction-rules>
+    <cloud-backup />
+    <device-transfer />
+</data-extraction-rules>
