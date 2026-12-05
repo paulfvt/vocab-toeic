@@ -1,20 +1,716 @@
 [
-  {"id": "affect-effect", "kind": "confusable", "explanation": "« affect » est un verbe (influer sur), « effect » est un nom (un effet).", "items": [
-    {"en": "affect", "fr": "influer sur", "sentence": "The strike will {affect} our deliveries."},
-    {"en": "effect", "fr": "effet", "sentence": "The new policy had a positive {effect} on sales."}]},
-  {"id": "rise-raise", "kind": "confusable", "explanation": "« rise » s'emploie sans complément (les prix montent), « raise » a un complément (on augmente quelque chose).", "items": [
-    {"en": "rise", "fr": "augmenter, monter (tout seul)", "sentence": "Prices {rise} every winter."},
-    {"en": "raise", "fr": "augmenter, lever (quelque chose)", "sentence": "The company decided to {raise} its prices."}]},
-  {"id": "lend-borrow", "kind": "confusable", "explanation": "« lend » : prêter (donner pour un temps) ; « borrow » : emprunter (recevoir pour un temps).", "items": [
-    {"en": "lend", "fr": "prêter", "sentence": "Could you {lend} me your laptop for the meeting?"},
-    {"en": "borrow", "fr": "emprunter", "sentence": "May I {borrow} your pen?"}]},
-  {"id": "personal-personnel", "kind": "confusable", "explanation": "« personal » : personnel, privé (adjectif) ; « personnel » : le personnel d'une entreprise (nom).", "items": [
-    {"en": "personal", "fr": "personnel, privé", "sentence": "Do not use the office phone for {personal} calls."},
-    {"en": "personnel", "fr": "le personnel", "sentence": "All {personnel} must complete the safety course."}]},
-  {"id": "actually", "kind": "false-friend", "explanation": "« actually » veut dire « en fait », pas « actuellement » (qui se dit « currently »).", "items": [
-    {"en": "actually", "fr": "en fait", "sentence": "The meeting is {actually} on Tuesday, not Monday."},
-    {"en": "currently", "fr": "actuellement", "sentence": "We are {currently} looking for a new supplier."}]},
-  {"id": "eventually", "kind": "false-friend", "explanation": "« eventually » veut dire « finalement », pas « éventuellement » (qui se dit « possibly »).", "items": [
-    {"en": "eventually", "fr": "finalement, à terme", "sentence": "After long talks, they {eventually} signed the deal."},
-    {"en": "possibly", "fr": "éventuellement", "sentence": "We could {possibly} extend the deadline."}]}
+ {
+  "id": "affect-effect",
+  "kind": "confusable",
+  "explanation": "« affect » est un verbe (influer sur), « effect » est un nom (un effet).",
+  "items": [
+   {
+    "en": "affect",
+    "fr": "influer sur",
+    "sentence": "The strike will {affect} our deliveries."
+   },
+   {
+    "en": "effect",
+    "fr": "effet",
+    "sentence": "The new policy had a positive {effect} on sales."
+   }
+  ]
+ },
+ {
+  "id": "rise-raise",
+  "kind": "confusable",
+  "explanation": "« rise » s'emploie sans complément (les prix montent), « raise » a un complément (on augmente quelque chose).",
+  "items": [
+   {
+    "en": "rise",
+    "fr": "augmenter, monter (tout seul)",
+    "sentence": "Prices {rise} every winter."
+   },
+   {
+    "en": "raise",
+    "fr": "augmenter, lever (quelque chose)",
+    "sentence": "The company decided to {raise} its prices."
+   }
+  ]
+ },
+ {
+  "id": "lend-borrow",
+  "kind": "confusable",
+  "explanation": "« lend » : prêter (donner pour un temps) ; « borrow » : emprunter (recevoir pour un temps).",
+  "items": [
+   {
+    "en": "lend",
+    "fr": "prêter",
+    "sentence": "Could you {lend} me your laptop for the meeting?"
+   },
+   {
+    "en": "borrow",
+    "fr": "emprunter",
+    "sentence": "May I {borrow} your pen?"
+   }
+  ]
+ },
+ {
+  "id": "personal-personnel",
+  "kind": "confusable",
+  "explanation": "« personal » : personnel, privé (adjectif) ; « personnel » : le personnel d'une entreprise (nom).",
+  "items": [
+   {
+    "en": "personal",
+    "fr": "personnel, privé",
+    "sentence": "Do not use the office phone for {personal} calls."
+   },
+   {
+    "en": "personnel",
+    "fr": "le personnel",
+    "sentence": "All {personnel} must complete the safety course."
+   }
+  ]
+ },
+ {
+  "id": "actually",
+  "kind": "false-friend",
+  "explanation": "« actually » veut dire « en fait », pas « actuellement » (qui se dit « currently »).",
+  "items": [
+   {
+    "en": "actually",
+    "fr": "en fait",
+    "sentence": "The meeting is {actually} on Tuesday, not Monday."
+   },
+   {
+    "en": "currently",
+    "fr": "actuellement",
+    "sentence": "We are {currently} looking for a new supplier."
+   }
+  ]
+ },
+ {
+  "id": "eventually",
+  "kind": "false-friend",
+  "explanation": "« eventually » veut dire « finalement », pas « éventuellement » (qui se dit « possibly »).",
+  "items": [
+   {
+    "en": "eventually",
+    "fr": "finalement, à terme",
+    "sentence": "After long talks, they {eventually} signed the deal."
+   },
+   {
+    "en": "possibly",
+    "fr": "éventuellement",
+    "sentence": "We could {possibly} extend the deadline."
+   }
+  ]
+ },
+ {
+  "id": "say-tell",
+  "kind": "confusable",
+  "explanation": "« tell » est suivi de la personne (tell someone), « say » non (say something, say to someone).",
+  "items": [
+   {
+    "en": "tell",
+    "fr": "dire (à quelqu'un)",
+    "sentence": "Please {tell} Mr. Lee that I called."
+   },
+   {
+    "en": "say",
+    "fr": "dire",
+    "sentence": "Did she {say} when she would arrive?"
+   }
+  ]
+ },
+ {
+  "id": "make-do",
+  "kind": "confusable",
+  "explanation": "« make » : fabriquer, créer (make a decision, make a mistake) ; « do » : faire une activité (do business, do research).",
+  "items": [
+   {
+    "en": "make",
+    "fr": "faire (créer)",
+    "sentence": "We need to {make} a decision today."
+   },
+   {
+    "en": "do",
+    "fr": "faire (une activité)",
+    "sentence": "We {do} business with many Asian firms."
+   }
+  ]
+ },
+ {
+  "id": "lose-loose",
+  "kind": "confusable",
+  "explanation": "« lose » (verbe) : perdre ; « loose » (adjectif) : desserré, lâche.",
+  "items": [
+   {
+    "en": "lose",
+    "fr": "perdre",
+    "sentence": "Do not {lose} your access card."
+   },
+   {
+    "en": "loose",
+    "fr": "desserré, lâche",
+    "sentence": "One of the screws is {loose}."
+   }
+  ]
+ },
+ {
+  "id": "advice-advise",
+  "kind": "confusable",
+  "explanation": "« advice » est un nom (des conseils), « advise » est un verbe (conseiller).",
+  "items": [
+   {
+    "en": "advice",
+    "fr": "conseil",
+    "sentence": "Thank you for your {advice}."
+   },
+   {
+    "en": "advise",
+    "fr": "conseiller",
+    "sentence": "We {advise} you to book early."
+   }
+  ]
+ },
+ {
+  "id": "economic-economical",
+  "kind": "confusable",
+  "explanation": "« economic » : lié à l'économie ; « economical » : qui fait économiser.",
+  "items": [
+   {
+    "en": "economic",
+    "fr": "économique (de l'économie)",
+    "sentence": "The {economic} outlook is positive."
+   },
+   {
+    "en": "economical",
+    "fr": "économe, avantageux",
+    "sentence": "This car is very {economical} on fuel."
+   }
+  ]
+ },
+ {
+  "id": "historic-historical",
+  "kind": "confusable",
+  "explanation": "« historic » : marquant, important ; « historical » : qui concerne l'histoire.",
+  "items": [
+   {
+    "en": "historic",
+    "fr": "historique (marquant)",
+    "sentence": "Today is a {historic} day for the company."
+   },
+   {
+    "en": "historical",
+    "fr": "historique (du passé)",
+    "sentence": "The museum has many {historical} documents."
+   }
+  ]
+ },
+ {
+  "id": "ensure-insure",
+  "kind": "confusable",
+  "explanation": "« ensure » : s'assurer que, garantir ; « insure » : assurer (contrat d'assurance).",
+  "items": [
+   {
+    "en": "ensure",
+    "fr": "garantir, veiller à",
+    "sentence": "Please {ensure} that all doors are locked."
+   },
+   {
+    "en": "insure",
+    "fr": "assurer (assurance)",
+    "sentence": "We {insure} all our vehicles."
+   }
+  ]
+ },
+ {
+  "id": "principal-principle",
+  "kind": "confusable",
+  "explanation": "« principal » : principal (adjectif) ou directeur d'école ; « principle » : un principe.",
+  "items": [
+   {
+    "en": "principal",
+    "fr": "principal",
+    "sentence": "Cost is our {principal} concern."
+   },
+   {
+    "en": "principle",
+    "fr": "principe",
+    "sentence": "We agree with the {principle} of the plan."
+   }
+  ]
+ },
+ {
+  "id": "stationary-stationery",
+  "kind": "confusable",
+  "explanation": "« stationary » : immobile ; « stationery » : fournitures de bureau.",
+  "items": [
+   {
+    "en": "stationary",
+    "fr": "immobile",
+    "sentence": "The truck remained {stationary} for an hour."
+   },
+   {
+    "en": "stationery",
+    "fr": "fournitures de bureau",
+    "sentence": "We ordered pens and other {stationery}."
+   }
+  ]
+ },
+ {
+  "id": "complement-compliment",
+  "kind": "confusable",
+  "explanation": "« complement » : compléter, aller avec ; « compliment » : faire un compliment.",
+  "items": [
+   {
+    "en": "complement",
+    "fr": "compléter, aller bien avec",
+    "sentence": "The wine will {complement} the meal."
+   },
+   {
+    "en": "compliment",
+    "fr": "complimenter",
+    "sentence": "Our clients often {compliment} us on our service."
+   }
+  ]
+ },
+ {
+  "id": "accept-except",
+  "kind": "confusable",
+  "explanation": "« accept » : accepter ; « except » : sauf.",
+  "items": [
+   {
+    "en": "accept",
+    "fr": "accepter",
+    "sentence": "We {accept} all major credit cards."
+   },
+   {
+    "en": "except",
+    "fr": "sauf",
+    "sentence": "The office is open every day {except} Sunday."
+   }
+  ]
+ },
+ {
+  "id": "affordable-available",
+  "kind": "confusable",
+  "explanation": "« affordable » : abordable (prix) ; « available » : disponible.",
+  "items": [
+   {
+    "en": "affordable",
+    "fr": "abordable",
+    "sentence": "We offer {affordable} prices."
+   },
+   {
+    "en": "available",
+    "fr": "disponible",
+    "sentence": "The manager is not {available} right now."
+   }
+  ]
+ },
+ {
+  "id": "since-for",
+  "kind": "confusable",
+  "explanation": "« since » + point de départ (since 2020) ; « for » + durée (for three years).",
+  "items": [
+   {
+    "en": "since",
+    "fr": "depuis (un moment précis)",
+    "sentence": "She has worked here {since} 2021."
+   },
+   {
+    "en": "for",
+    "fr": "depuis, pendant (une durée)",
+    "sentence": "He has worked here {for} five years."
+   }
+  ]
+ },
+ {
+  "id": "during-while",
+  "kind": "confusable",
+  "explanation": "« during » + nom (during the meeting) ; « while » + sujet et verbe (while I was waiting).",
+  "items": [
+   {
+    "en": "during",
+    "fr": "pendant (+ nom)",
+    "sentence": "Phones must be off {during} the meeting."
+   },
+   {
+    "en": "while",
+    "fr": "pendant que (+ verbe)",
+    "sentence": "Someone called {while} you were out."
+   }
+  ]
+ },
+ {
+  "id": "despite-although",
+  "kind": "confusable",
+  "explanation": "« despite » + nom ou -ing ; « although » + sujet et verbe.",
+  "items": [
+   {
+    "en": "despite",
+    "fr": "malgré",
+    "sentence": "{Despite} the rain, the event was a success."
+   },
+   {
+    "en": "although",
+    "fr": "bien que",
+    "sentence": "{Although} it rained, the event was a success."
+   }
+  ]
+ },
+ {
+  "id": "because-because-of",
+  "kind": "confusable",
+  "explanation": "« because » + sujet et verbe ; « because of » + nom.",
+  "items": [
+   {
+    "en": "because",
+    "fr": "parce que",
+    "sentence": "The flight was late {because} it was snowing."
+   },
+   {
+    "en": "because of",
+    "fr": "à cause de",
+    "sentence": "The flight was late {because of} the snow."
+   }
+  ]
+ },
+ {
+  "id": "rise-raise-noun",
+  "kind": "confusable",
+  "explanation": "Au TOEIC : « a rise in prices » (une hausse), « a raise » (une augmentation de salaire).",
+  "items": [
+   {
+    "en": "rise",
+    "fr": "hausse",
+    "sentence": "There was a sharp {rise} in fuel prices."
+   },
+   {
+    "en": "raise",
+    "fr": "augmentation de salaire",
+    "sentence": "She asked for a {raise}."
+   }
+  ]
+ },
+ {
+  "id": "lie-lay",
+  "kind": "confusable",
+  "explanation": "« lie » : être allongé, se trouver (sans complément) ; « lay » : poser quelque chose.",
+  "items": [
+   {
+    "en": "lie",
+    "fr": "se trouver, être allongé",
+    "sentence": "The files {lie} on the desk."
+   },
+   {
+    "en": "lay",
+    "fr": "poser",
+    "sentence": "Please {lay} the documents on the table."
+   }
+  ]
+ },
+ {
+  "id": "hard-hardly",
+  "kind": "confusable",
+  "explanation": "« hard » : dur, durement ; « hardly » : à peine, presque pas.",
+  "items": [
+   {
+    "en": "hard",
+    "fr": "dur, durement",
+    "sentence": "The team worked very {hard} this month."
+   },
+   {
+    "en": "hardly",
+    "fr": "à peine",
+    "sentence": "I could {hardly} hear the speaker."
+   }
+  ]
+ },
+ {
+  "id": "late-lately",
+  "kind": "confusable",
+  "explanation": "« late » : en retard, tard ; « lately » : récemment, ces derniers temps.",
+  "items": [
+   {
+    "en": "late",
+    "fr": "en retard",
+    "sentence": "The train arrived {late}."
+   },
+   {
+    "en": "lately",
+    "fr": "ces derniers temps",
+    "sentence": "Sales have improved {lately}."
+   }
+  ]
+ },
+ {
+  "id": "high-highly",
+  "kind": "confusable",
+  "explanation": "« high » : haut, élevé ; « highly » : très, hautement (highly recommended).",
+  "items": [
+   {
+    "en": "high",
+    "fr": "élevé",
+    "sentence": "Prices are {high} in the city center."
+   },
+   {
+    "en": "highly",
+    "fr": "très, vivement",
+    "sentence": "The restaurant is {highly} recommended."
+   }
+  ]
+ },
+ {
+  "id": "near-nearly",
+  "kind": "confusable",
+  "explanation": "« near » : près de ; « nearly » : presque.",
+  "items": [
+   {
+    "en": "near",
+    "fr": "près de",
+    "sentence": "The hotel is {near} the airport."
+   },
+   {
+    "en": "nearly",
+    "fr": "presque",
+    "sentence": "The project is {nearly} finished."
+   }
+  ]
+ },
+ {
+  "id": "borrow-lend-loan",
+  "kind": "confusable",
+  "explanation": "« loan » est surtout un nom (un prêt) ; « lend » est le verbe prêter.",
+  "items": [
+   {
+    "en": "loan",
+    "fr": "prêt",
+    "sentence": "The bank gave us a {loan}."
+   },
+   {
+    "en": "lend",
+    "fr": "prêter",
+    "sentence": "The bank agreed to {lend} us the money."
+   }
+  ]
+ },
+ {
+  "id": "assist-attend",
+  "kind": "confusable",
+  "explanation": "« assist » : aider ; « attend » : assister à, être présent.",
+  "items": [
+   {
+    "en": "assist",
+    "fr": "aider",
+    "sentence": "Our staff will {assist} you with your luggage."
+   },
+   {
+    "en": "attend",
+    "fr": "assister à",
+    "sentence": "Did you {attend} the training?"
+   }
+  ]
+ },
+ {
+  "id": "library",
+  "kind": "false-friend",
+  "explanation": "« library » : bibliothèque ; une librairie se dit « bookstore ».",
+  "items": [
+   {
+    "en": "library",
+    "fr": "bibliothèque",
+    "sentence": "The company {library} has many business books."
+   },
+   {
+    "en": "bookstore",
+    "fr": "librairie",
+    "sentence": "I bought the guide at a {bookstore}."
+   }
+  ]
+ },
+ {
+  "id": "sensible",
+  "kind": "false-friend",
+  "explanation": "« sensible » : raisonnable ; « sensitive » : sensible.",
+  "items": [
+   {
+    "en": "sensible",
+    "fr": "raisonnable",
+    "sentence": "That is a {sensible} decision."
+   },
+   {
+    "en": "sensitive",
+    "fr": "sensible",
+    "sentence": "This is {sensitive} information."
+   }
+  ]
+ },
+ {
+  "id": "pretend",
+  "kind": "false-friend",
+  "explanation": "« pretend » : faire semblant ; prétendre se dit « claim ».",
+  "items": [
+   {
+    "en": "pretend",
+    "fr": "faire semblant",
+    "sentence": "Don't {pretend} you didn't see the e-mail."
+   },
+   {
+    "en": "claim",
+    "fr": "prétendre, affirmer",
+    "sentence": "Many companies {claim} that their product is the best."
+   }
+  ]
+ },
+ {
+  "id": "formation",
+  "kind": "false-friend",
+  "explanation": "« formation » au sens de stage : « training ». « formation » en anglais veut dire création, constitution.",
+  "items": [
+   {
+    "en": "training",
+    "fr": "formation",
+    "sentence": "All new staff receive {training}."
+   },
+   {
+    "en": "formation",
+    "fr": "création, constitution",
+    "sentence": "The {formation} of the new company took a year."
+   }
+  ]
+ },
+ {
+  "id": "agenda",
+  "kind": "false-friend",
+  "explanation": "« agenda » : ordre du jour ; un agenda (carnet) se dit « diary » ou « planner ».",
+  "items": [
+   {
+    "en": "agenda",
+    "fr": "ordre du jour",
+    "sentence": "Let's look at the {agenda} for today's meeting."
+   },
+   {
+    "en": "planner",
+    "fr": "agenda (carnet)",
+    "sentence": "I wrote the date in my {planner}."
+   }
+  ]
+ },
+ {
+  "id": "resume",
+  "kind": "false-friend",
+  "explanation": "« resume » (verbe) : reprendre ; résumer se dit « summarize ».",
+  "items": [
+   {
+    "en": "resume",
+    "fr": "reprendre",
+    "sentence": "The meeting will {resume} after lunch."
+   },
+   {
+    "en": "summarize",
+    "fr": "résumer",
+    "sentence": "Can you {summarize} the report?"
+   }
+  ]
+ },
+ {
+  "id": "control",
+  "kind": "false-friend",
+  "explanation": "« control » : maîtriser, diriger ; contrôler (vérifier) se dit plutôt « check » ou « inspect ».",
+  "items": [
+   {
+    "en": "check",
+    "fr": "contrôler, vérifier",
+    "sentence": "Please {check} the figures again."
+   },
+   {
+    "en": "control",
+    "fr": "maîtriser, diriger",
+    "sentence": "We need to {control} costs."
+   }
+  ]
+ },
+ {
+  "id": "demand",
+  "kind": "false-friend",
+  "explanation": "« demand » : exiger ; demander se dit « ask ».",
+  "items": [
+   {
+    "en": "ask",
+    "fr": "demander",
+    "sentence": "Can I {ask} you a question?"
+   },
+   {
+    "en": "demand",
+    "fr": "exiger",
+    "sentence": "The customers {demand} a full refund."
+   }
+  ]
+ },
+ {
+  "id": "location",
+  "kind": "false-friend",
+  "explanation": "« location » : emplacement ; une location (de voiture) se dit « rental ».",
+  "items": [
+   {
+    "en": "location",
+    "fr": "emplacement",
+    "sentence": "The office is in a great {location}."
+   },
+   {
+    "en": "rental",
+    "fr": "location",
+    "sentence": "The car {rental} costs 40 dollars a day."
+   }
+  ]
+ },
+ {
+  "id": "delay",
+  "kind": "false-friend",
+  "explanation": "« delay » : retard ; un délai (temps accordé) se dit « deadline » ou « time frame ».",
+  "items": [
+   {
+    "en": "delay",
+    "fr": "retard",
+    "sentence": "Sorry for the {delay}."
+   },
+   {
+    "en": "deadline",
+    "fr": "délai, date limite",
+    "sentence": "The {deadline} for the report is Friday."
+   }
+  ]
+ },
+ {
+  "id": "achieve",
+  "kind": "false-friend",
+  "explanation": "« achieve » : atteindre, réussir ; achever (finir) se dit « finish » ou « complete ».",
+  "items": [
+   {
+    "en": "achieve",
+    "fr": "atteindre",
+    "sentence": "We hope to {achieve} our sales target."
+   },
+   {
+    "en": "complete",
+    "fr": "achever, terminer",
+    "sentence": "Please {complete} the form."
+   }
+  ]
+ },
+ {
+  "id": "propose-offer",
+  "kind": "confusable",
+  "explanation": "« offer » : offrir, proposer quelque chose à quelqu'un ; « propose » : proposer une idée, un plan.",
+  "items": [
+   {
+    "en": "offer",
+    "fr": "proposer (à quelqu'un)",
+    "sentence": "They want to {offer} me the job."
+   },
+   {
+    "en": "propose",
+    "fr": "proposer (une idée)",
+    "sentence": "I {propose} that we meet on Monday."
+   }
+  ]
+ }
 ]
