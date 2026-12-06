@@ -1,0 +1,41 @@
+{
+  "topic": {
+    "id": "pronouns",
+    "name": "Pronoms et déterminants",
+    "summary": "her / hers / herself, its / it's, either / neither, other / another"
+  },
+  "rules": [
+    {"title": "Les formes", "text": "Sujet (she), complément (her), possessif devant un nom (her), possessif seul (hers), réfléchi (herself).", "example": "She gave her report to him. The report is hers."},
+    {"title": "its / it's", "text": "its : son, sa (possessif, sans apostrophe). it's : it is ou it has.", "example": "The company and its staff. It's important."},
+    {"title": "their / there / they're", "text": "their : leur. there : là, there is / there are. they're : they are.", "example": "There are two offices. Their office is new."},
+    {"title": "Réfléchis", "text": "-self / -selves : quand sujet et complément sont la même personne, ou pour insister (lui-même). by himself = tout seul.", "example": "He prepared the slides himself."},
+    {"title": "other / another / others", "text": "another + nom singulier (un autre). other + nom pluriel. others : pronom seul, sans nom derrière.", "example": "another chair, other chairs, some others"},
+    {"title": "none / no", "text": "none (of) : pronom, seul ou avant of. no : déterminant, devant un nom.", "example": "None of the applicants. No applicant."}
+  ],
+  "questions": [
+    {"id": "pro-her-report", "level": 1, "sentence": "Ms. Lopez presented {her} report to the board.", "choices": ["her", "she", "hers", "herself"], "rule": "Devant un nom (report) : possessif her.", "fr": "Mme Lopez a présenté son rapport au conseil."},
+    {"id": "pro-its-profits", "level": 1, "sentence": "The company announced that {its} profits had doubled.", "choices": ["its", "it's", "it", "itself"], "rule": "Possessif devant un nom : its, sans apostrophe.", "fr": "L'entreprise a annoncé que ses bénéfices avaient doublé."},
+    {"id": "pro-its-important", "level": 1, "sentence": "{It's} important to back up your files every day.", "choices": ["It's", "Its", "It", "This's"], "rule": "It is → It's.", "fr": "Il est important de sauvegarder ses fichiers tous les jours."},
+    {"id": "pro-himself", "level": 1, "sentence": "Mr. Tanaka prepared all the slides {himself}.", "choices": ["himself", "him", "his", "he"], "rule": "Insistance (lui-même) : réfléchi himself.", "fr": "M. Tanaka a préparé toutes les diapositives lui-même."},
+    {"id": "pro-you-and-me", "level": 2, "sentence": "The director wants to see you and {me} after the meeting.", "choices": ["me", "I", "my", "myself"], "rule": "Complément du verbe see : me (et non I ni myself).", "fr": "La directrice veut nous voir, toi et moi, après la réunion."},
+    {"id": "pro-hers", "level": 1, "sentence": "This laptop is not mine; it is {hers}.", "choices": ["hers", "her", "she", "herself"], "rule": "Possessif seul, sans nom derrière : hers.", "fr": "Cet ordinateur n'est pas le mien, c'est le sien."},
+    {"id": "pro-themselves", "level": 1, "sentence": "The employees organized the whole event by {themselves}.", "choices": ["themselves", "them", "their", "theirs"], "rule": "by + réfléchi = tout seuls : by themselves.", "fr": "Les employés ont organisé tout l'événement eux-mêmes."},
+    {"id": "pro-send-us", "level": 1, "sentence": "Please send {us} your feedback by Friday.", "choices": ["us", "our", "we", "ours"], "rule": "Complément du verbe send : us.", "fr": "Merci de nous envoyer vos retours d'ici vendredi."},
+    {"id": "pro-their-office", "level": 1, "sentence": "{Their} new office is located downtown.", "choices": ["Their", "They're", "There", "Theirs"], "rule": "Possessif devant un nom (office) : their.", "fr": "Leurs nouveaux bureaux sont situés en centre-ville."},
+    {"id": "pro-there-are", "level": 1, "sentence": "{There} are three candidates for the position.", "choices": ["There", "Their", "They're", "It"], "rule": "Il y a : there are.", "fr": "Il y a trois candidats pour le poste."},
+    {"id": "pro-their-badges", "level": 1, "sentence": "Employees must wear {their} badges at all times.", "choices": ["their", "they're", "there", "theirs"], "rule": "Possessif devant un nom (badges) : their.", "fr": "Les employés doivent porter leur badge en permanence."},
+    {"id": "pro-your-stapler", "level": 1, "sentence": "Could you lend me {your} stapler?", "choices": ["your", "yours", "you", "yourself"], "rule": "Devant un nom : possessif your.", "fr": "Pourrais-tu me prêter ton agrafeuse ?"},
+    {"id": "pro-ourselves", "level": 2, "sentence": "Mr. Grant and I will present the results {ourselves}.", "choices": ["ourselves", "us", "our", "ours"], "rule": "Insistance (nous-mêmes), sujet = Mr. Grant and I : ourselves.", "fr": "M. Grant et moi présenterons les résultats nous-mêmes."},
+    {"id": "pro-ours", "level": 2, "sentence": "The client said the mistake was {ours}, not theirs.", "choices": ["ours", "our", "us", "ourselves"], "rule": "Possessif seul (le nôtre / de notre fait) : ours.", "fr": "Le client a dit que l'erreur venait de nous, pas d'eux."},
+    {"id": "pro-both-candidates", "level": 1, "sentence": "{Both} candidates have excellent qualifications.", "choices": ["Both", "Either", "Each", "Every"], "rule": "Deux, avec un verbe au pluriel (have) : both.", "fr": "Les deux candidats ont d'excellentes qualifications."},
+    {"id": "pro-either-date", "level": 2, "sentence": "{Either} date is fine with me, Monday or Tuesday.", "choices": ["Either", "Both", "Neither", "All"], "rule": "L'un ou l'autre des deux, nom singulier : either.", "fr": "L'une ou l'autre date me convient, lundi ou mardi."},
+    {"id": "pro-either-or", "level": 2, "sentence": "If you have any questions, please contact {either} Ms. Park or me.", "choices": ["either", "neither", "both", "whether"], "rule": "either … or : soit … soit.", "fr": "Pour toute question, contactez Mme Park ou moi."},
+    {"id": "pro-another-chair", "level": 1, "sentence": "We need {another} chair for the meeting room.", "choices": ["another", "other", "others", "the others"], "rule": "Un autre + nom singulier : another.", "fr": "Il nous faut une autre chaise pour la salle de réunion."},
+    {"id": "pro-others", "level": 2, "sentence": "Some employees prefer to work from home; {others} prefer the office.", "choices": ["others", "other", "another", "the other"], "rule": "Pronom seul au pluriel (d'autres) : others.", "fr": "Certains employés préfèrent télétravailler ; d'autres préfèrent le bureau."},
+    {"id": "pro-each-other", "level": 2, "sentence": "The two directors congratulated {each other} on the agreement.", "choices": ["each other", "one other", "every other", "each others"], "rule": "Réciproque (l'un l'autre) : each other.", "fr": "Les deux directeurs se sont félicités mutuellement de l'accord."},
+    {"id": "pro-those-who", "level": 2, "sentence": "{Those} who completed the survey will receive a voucher.", "choices": ["Those", "These", "They", "Them"], "rule": "Ceux qui : those who.", "fr": "Ceux qui ont répondu à l'enquête recevront un bon d'achat."},
+    {"id": "pro-none-of", "level": 2, "sentence": "{None} of the applicants met all the requirements.", "choices": ["None", "No", "Nothing", "Nobody"], "rule": "Aucun de, devant of : none.", "fr": "Aucun des candidats ne remplissait toutes les conditions."},
+    {"id": "pro-no-plans", "level": 2, "sentence": "The firm has {no} plans to close its Lyon office.", "choices": ["no", "none", "not", "any"], "rule": "Déterminant devant un nom (plans) : no.", "fr": "Le cabinet n'a aucun projet de fermer son bureau de Lyon."},
+    {"id": "pro-hardly-anyone", "level": 3, "sentence": "Hardly {anyone} attended the late session.", "choices": ["anyone", "someone", "no one", "everyone"], "rule": "hardly est déjà négatif : il appelle any (anyone), jamais une deuxième négation.", "fr": "Presque personne n'a assisté à la séance du soir."}
+  ]
+}

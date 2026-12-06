@@ -84,6 +84,22 @@ Reprise de LiftApp pour réutiliser ce qui est déjà maîtrisé :
 
 Après chaque réponse : correction immédiate, bonne réponse et phrase d'exemple.
 
+### 4.4 bis Grammaire
+
+Ajoutée le 6 décembre 2026 à la demande du développeur : exercices façon Part 5 où l'on choisit entre des mots
+grammaticaux (who / whom / whose / which / that / what…).
+
+- Cinq thèmes : pronoms relatifs, temps et voix passive, connecteurs, comparatifs et quantités, pronoms et
+  déterminants. Environ 25 questions par thème, rédigées dans `tools/grammar/` et vérifiées par son script.
+- Une question : une phrase à trou et 3 ou 4 choix écrits à la main, dont un seul juste. Correction : la bonne
+  réponse, la règle en une phrase et la phrase traduite.
+- Chaque question a sa propre répétition espacée (identifiant `grammar:<id>` dans `review_log`).
+- Séance du jour : après les pièges, les questions de grammaire à revoir (5 au plus) et 3 nouvelles par jour, prises
+  à tour de rôle dans chaque thème. Pas de nouvelle question si les nouveaux mots sont à 0 ; le niveau maximum
+  s'applique aussi. Les questions ne comptent pas dans les « nouveaux mots » annoncés sur l'accueil.
+- Onglet « Grammaire » : les thèmes avec leur progression ; pour chaque thème, les règles résumées et un
+  entraînement de 10 questions (les plus fragiles d'abord, puis des nouvelles), qui ne compte pas pour la streak.
+
 ### 4.5 Motivation
 
 - Objectif du jour : finir la séance du jour. Streak en jours, une journée sans séance la casse.
@@ -93,6 +109,8 @@ Après chaque réponse : correction immédiate, bonne réponse et phrase d'exemp
   Permission demandée quand on active le rappel, jamais au lancement.
 
 ### 4.6 Bibliothèque et statistiques
+
+Barre du bas : Accueil · Mots (la Bibliothèque) · Grammaire · Progrès · Réglages.
 
 - Liste des thèmes avec leur progression, liste des mots d'un thème, recherche FR et EN.
 - Fiche d'un mot : traductions, exemple, famille, pièges, préposition, état et prochaine révision.

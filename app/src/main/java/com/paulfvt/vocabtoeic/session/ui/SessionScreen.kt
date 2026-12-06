@@ -62,6 +62,7 @@ private fun RunningExercise(state: SessionUiState.Running, viewModel: SessionVie
             is Exercise.Writing -> WritingExercise(exercise, viewModel::submitWriting, viewModel::next)
             is Exercise.Choice -> ChoiceExercise(exercise, viewModel::submitChoice, viewModel::next)
             is Exercise.TrapChoice -> TrapExercise(exercise, viewModel::submitChoice, viewModel::next)
+            is Exercise.Grammar -> GrammarExercise(exercise, viewModel::submitChoice, viewModel::next)
         }
     }
 }

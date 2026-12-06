@@ -1,5 +1,18 @@
 # Avancement
 
+## Grammaire (V1.1) : faite le 6 décembre 2026, à tester sur le téléphone
+
+- 124 questions en 5 thèmes (`tools/grammar/topics/`, vérifiées par `python -I tools/grammar/validate.py`) :
+  pronoms relatifs 27, temps et voix passive 24, connecteurs 24, comparatifs et quantités 25, pronoms et
+  déterminants 24. Chaque thème a ses règles résumées.
+- Onglet « Grammaire » : thèmes et progression, fiche du thème avec ses règles et « S'entraîner · 10 questions ».
+- Séance du jour : jusqu'à 5 questions à revoir et 3 nouvelles par jour, en fin de séance.
+- Correction : bonne réponse, règle, phrase traduite. Question ratée reproposée plus loin, comme un piège.
+- L'onglet Bibliothèque s'appelle « Mots » dans la barre : « Bibliothèque » passait sur deux lignes avec 5 onglets.
+- Vérifié sur l'émulateur : onglet, fiche du thème, entraînement complet (mauvaise et bonne réponse, fin de séance,
+  10 questions vues). 74 tests JVM.
+- À faire par le développeur : relire les questions (une seule bonne réponse possible), tester sur le téléphone.
+
 ## Phase 8 — Version 1.0 : préparée le 6 décembre 2026, signature et publication à faire par le développeur
 
 Fait :

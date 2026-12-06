@@ -1,6 +1,8 @@
 package com.paulfvt.vocabtoeic.session.domain
 
 import com.paulfvt.vocabtoeic.core.domain.normalizeForComparison
+import com.paulfvt.vocabtoeic.grammar.domain.GrammarPlanner
+import com.paulfvt.vocabtoeic.grammar.domain.GrammarTopic
 import com.paulfvt.vocabtoeic.review.domain.ReviewState
 import kotlin.random.Random
 
@@ -18,8 +20,11 @@ data class PlanSettings(
 class SessionPlanner(
     private val words: List<VocabWord>,
     private val traps: List<Trap>,
+    grammar: List<GrammarTopic> = emptyList(),
     private val factory: ExerciseFactory = ExerciseFactory(words, traps)
 ) {
+    private val grammarPlanner = GrammarPlanner(grammar)
+
     fun dailySession(
         states: Map<String, ReviewState>,
         // Mots et pièges vus pour la première fois aujourd'hui : rouvrir l'app ne redonne pas 10 nouveaux mots.
@@ -33,7 +38,7 @@ class SessionPlanner(
             .sortedWith(compareBy({ states.getValue(it.id).dueEpochDay }, { -states.getValue(it.id).lapses }))
             .take(settings.maxReviews)
 
-        val newToday = firstSeenToday.count { !it.startsWith(Trap.TRAP_PREFIX) }
+        val newToday = firstSeenToday.count { isWordId(it) }
         val newWords = words
             .filter { it.id !in states }
             .filter { settings.themeIds.isEmpty() || it.themeId in settings.themeIds }
@@ -42,10 +47,18 @@ class SessionPlanner(
             .sortedBy { it.level }
             .take((settings.newWordsPerDay - newToday).coerceAtLeast(0))
 
-        // Pièges en fin de séance : le premier jour, on commence par les nouveaux mots.
+        // Pièges puis grammaire en fin de séance : le premier jour, on commence par les nouveaux mots.
         return reviewExercises(due, states, random) +
             newWordExercises(newWords, random) +
-            trapExercises(states, firstSeenToday, today, settings, random)
+            trapExercises(states, firstSeenToday, today, settings, random) +
+            grammarPlanner.daily(
+                states,
+                firstSeenToday,
+                today,
+                allowNew = settings.newWordsPerDay > 0,
+                maxLevel = settings.maxLevel,
+                random = random
+            )
     }
 
     // Entraînement libre sur un thème : les mots les plus fragiles d'abord, plus quelques nouveaux.

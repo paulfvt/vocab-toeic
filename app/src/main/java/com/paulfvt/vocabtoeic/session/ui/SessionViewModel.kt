@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.paulfvt.vocabtoeic.core.domain.AnswerResult
 import com.paulfvt.vocabtoeic.core.domain.Streak
+import com.paulfvt.vocabtoeic.grammar.data.GrammarRepository
+import com.paulfvt.vocabtoeic.grammar.domain.GrammarPlanner
 import com.paulfvt.vocabtoeic.navigation.SessionRoute
 import com.paulfvt.vocabtoeic.review.domain.Rating
 import com.paulfvt.vocabtoeic.review.domain.ReviewState
@@ -51,9 +53,15 @@ sealed interface SessionUiState {
 class SessionViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: SessionRepository,
+    private val grammar: GrammarRepository,
     private val settings: SettingsRepository
 ) : ViewModel() {
-    private val themeId: String? = savedStateHandle.toRoute<SessionRoute>().themeId
+    private val route = savedStateHandle.toRoute<SessionRoute>()
+    private val themeId: String? = route.themeId
+    private val grammarTopicId: String? = route.grammarTopicId
+
+    // Séance du jour (et non entraînement libre sur un thème de mots ou de grammaire) : elle seule compte pour la streak.
+    private val isDaily = themeId == null && grammarTopicId == null
 
     private val _uiState = MutableStateFlow<SessionUiState>(SessionUiState.Loading)
     val uiState: StateFlow<SessionUiState> = _uiState.asStateFlow()
@@ -72,18 +80,20 @@ class SessionViewModel @Inject constructor(
             val vocabulary = repository.loadVocabulary()
             wordsById = vocabulary.words.associateBy { it.id }
             statesBefore = repository.states()
-            val planner = SessionPlanner(vocabulary.words, vocabulary.traps)
+            val topics = grammar.topics()
+            val planner = SessionPlanner(vocabulary.words, vocabulary.traps, topics)
             val random = Random(System.nanoTime())
-            val exercises = if (themeId == null) {
-                planner.dailySession(
+            val exercises = when {
+                themeId != null -> planner.practice(themeId, statesBefore, PRACTICE_SIZE, random)
+                grammarTopicId != null -> GrammarPlanner(topics)
+                    .practice(grammarTopicId, statesBefore, GrammarPlanner.PRACTICE_SIZE, random)
+                else -> planner.dailySession(
                     statesBefore,
                     repository.firstSeenToday(),
                     repository.today(),
                     settings.settings.first().toPlanSettings(),
                     random
                 )
-            } else {
-                planner.practice(themeId, statesBefore, PRACTICE_SIZE, random)
             }
             if (exercises.isEmpty()) {
                 _uiState.value = SessionUiState.NothingToDo
@@ -111,7 +121,7 @@ class SessionViewModel @Inject constructor(
         record(exercise, mapOf(exercise.word.id to ratingFor(result, usedHint)))
     }
 
-    // Exercices à choix (phrase à trou, bonne forme, préposition, piège).
+    // Exercices à choix (phrase à trou, bonne forme, préposition, piège, grammaire).
     fun submitChoice(isCorrect: Boolean) {
         val exercise = current() ?: return
         val rating = if (isCorrect) Rating.GOOD else Rating.AGAIN
@@ -158,7 +168,7 @@ class SessionViewModel @Inject constructor(
                 }
                 .keys
                 .mapNotNull { wordsById[it]?.english }
-            val streak = if (themeId == null) {
+            val streak = if (isDaily) {
                 repository.markTodayCompleted()
                 Streak.current(repository.completedDays.first(), repository.today())
             } else {

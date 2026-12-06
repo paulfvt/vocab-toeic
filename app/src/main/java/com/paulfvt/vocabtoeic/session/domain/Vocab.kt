@@ -1,6 +1,7 @@
 package com.paulfvt.vocabtoeic.session.domain
 
 import com.paulfvt.vocabtoeic.core.domain.normalizeForComparison
+import com.paulfvt.vocabtoeic.grammar.domain.GrammarQuestion
 
 // Vocabulaire tel que le voit la logique de séance, sans rien de Room ni d'Android.
 
@@ -28,6 +29,10 @@ fun mergeVocabulary(builtIn: List<VocabWord>, custom: List<VocabWord>): List<Voc
 val VocabWord.isCustom: Boolean get() = id.startsWith(CUSTOM_ID_PREFIX)
 
 const val CUSTOM_ID_PREFIX = "custom-"
+
+// Identifiant de répétition espacée d'un mot, et non d'un piège ou d'une question de grammaire.
+fun isWordId(reviewId: String): Boolean =
+    !reviewId.startsWith(Trap.TRAP_PREFIX) && !reviewId.startsWith(GrammarQuestion.GRAMMAR_PREFIX)
 
 data class FamilyMember(val english: String, val partOfSpeech: String)
 

@@ -35,6 +35,7 @@ class SessionQueue(exercises: List<Exercise>) {
     private fun retriesFor(exercise: Exercise, failedIds: Set<String>): List<Exercise> {
         val candidates: List<Pair<String, Exercise>> = when (exercise) {
             is Exercise.TrapChoice -> listOf(exercise.trap.reviewId to exercise)
+            is Exercise.Grammar -> listOf(exercise.question.reviewId to exercise)
             is Exercise.Pairs -> exercise.words.map { it.id to Exercise.Flashcard(it, englishFirst = false) }
             is Exercise.Flashcard -> listOf(exercise.word.id to Exercise.Flashcard(exercise.word, englishFirst = false))
             is Exercise.Writing -> listOf(exercise.word.id to Exercise.Flashcard(exercise.word, englishFirst = false))

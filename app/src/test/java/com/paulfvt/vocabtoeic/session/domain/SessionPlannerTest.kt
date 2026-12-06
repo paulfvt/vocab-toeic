@@ -1,5 +1,7 @@
 package com.paulfvt.vocabtoeic.session.domain
 
+import com.paulfvt.vocabtoeic.grammar.domain.GrammarQuestion
+import com.paulfvt.vocabtoeic.grammar.domain.GrammarTopic
 import com.paulfvt.vocabtoeic.review.domain.ReviewState
 import com.paulfvt.vocabtoeic.session.domain.TestVocab.word
 import kotlin.random.Random
@@ -172,6 +174,28 @@ class SessionPlannerTest {
         val merged = mergeVocabulary(builtIn, custom)
         assertEquals(listOf("invoice", "custom-1"), merged.map { it.id })
         assertTrue(merged.last().isCustom)
+    }
+
+    @Test
+    fun `grammar questions close the daily session without taking the place of new words`() {
+        val questions = (1..5).map {
+            GrammarQuestion("g$it", "relatives", 1, "The man {who} called.", listOf("who", "whom", "which"), "r", "f")
+        }
+        val withGrammar = SessionPlanner(
+            words,
+            listOf(TestVocab.affectEffect),
+            listOf(GrammarTopic("relatives", "Pronoms relatifs", "", emptyList(), questions))
+        )
+        // Une question de grammaire déjà découverte aujourd'hui ne compte pas parmi les nouveaux mots du jour.
+        val seenToday = setOf(GrammarQuestion.GRAMMAR_PREFIX + "g1")
+        val states = seenToday.associateWith { state(due = today + 1) }
+
+        val session = withGrammar.dailySession(states, seenToday, today, PlanSettings(newWordsPerDay = 10), Random(1))
+
+        assertEquals(10, session.count { it is Exercise.Flashcard })
+        val grammar = session.takeLastWhile { it is Exercise.Grammar }
+        assertEquals(2, grammar.size)
+        assertEquals(2, session.count { it is Exercise.Grammar })
     }
 
     @Test

@@ -45,3 +45,7 @@ une ou deux phrases. En cas d'ambiguïté ou de point non couvert, pose la quest
   filtrent que les nouveaux mots, tolérance d'écriture, indice = Difficile, mot raté reproposé).
 - (6 décembre 2026) 4e onglet « Réglages » : réglages de l'app et « Mes mots » (liste, ajout, modification des mots
   personnels), en plus de l'ajout depuis la Bibliothèque.
+- (6 décembre 2026) Rubrique « Grammaire » (5e onglet) : pronoms relatifs, temps, connecteurs, comparatifs et
+  quantités, pronoms et déterminants. Questions aussi ajoutées à la séance du jour, avec répétition espacée.
+  Correction : règle + traduction. Contenu dans `tools/grammar/`, validé par son script ; lu depuis les assets,
+  sans table Room. L'onglet Bibliothèque s'appelle « Mots » dans la barre du bas (5 onglets).

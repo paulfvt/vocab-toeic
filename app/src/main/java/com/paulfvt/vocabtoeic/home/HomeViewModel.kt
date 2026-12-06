@@ -3,13 +3,14 @@ package com.paulfvt.vocabtoeic.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.paulfvt.vocabtoeic.core.domain.Streak
+import com.paulfvt.vocabtoeic.grammar.data.GrammarRepository
 import com.paulfvt.vocabtoeic.review.domain.ReviewState
 import com.paulfvt.vocabtoeic.review.domain.WordStatus
 import com.paulfvt.vocabtoeic.session.data.SessionRepository
 import com.paulfvt.vocabtoeic.session.data.Vocabulary
 import com.paulfvt.vocabtoeic.session.domain.PlanSettings
 import com.paulfvt.vocabtoeic.session.domain.SessionPlanner
-import com.paulfvt.vocabtoeic.session.domain.Trap
+import com.paulfvt.vocabtoeic.session.domain.isWordId
 import com.paulfvt.vocabtoeic.settings.data.AppSettings
 import com.paulfvt.vocabtoeic.settings.data.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -40,8 +41,11 @@ data class HomeUiState(
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
-class HomeViewModel @Inject constructor(private val repository: SessionRepository, settings: SettingsRepository) :
-    ViewModel() {
+class HomeViewModel @Inject constructor(
+    private val repository: SessionRepository,
+    private val grammar: GrammarRepository,
+    settings: SettingsRepository
+) : ViewModel() {
     val uiState: StateFlow<HomeUiState> = combine(
         repository.observeVocabulary(),
         repository.observeStates(),
@@ -53,7 +57,7 @@ class HomeViewModel @Inject constructor(private val repository: SessionRepositor
         val today = repository.today()
         // Même calcul que la séance, pour annoncer ce qui attend l'utilisateur (le tirage au sort ne change pas
         // le nombre de mots).
-        val plan = SessionPlanner(vocabulary.words, vocabulary.traps).dailySession(
+        val plan = SessionPlanner(vocabulary.words, vocabulary.traps, grammar.topics()).dailySession(
             states,
             repository.firstSeenToday(),
             today,
@@ -65,8 +69,8 @@ class HomeViewModel @Inject constructor(private val repository: SessionRepositor
             ),
             Random(0)
         )
-        // Seuls les mots sont comptés, pas le piège du jour.
-        val planned = plan.flatMap { it.reviewIds }.filterNot { it.startsWith(Trap.TRAP_PREFIX) }.toSet()
+        // Seuls les mots sont comptés, pas les pièges ni la grammaire.
+        val planned = plan.flatMap { it.reviewIds }.filter(::isWordId).toSet()
         val date = LocalDate.ofEpochDay(today)
         val monday = date.with(DayOfWeek.MONDAY)
         val wordIds = vocabulary.words.map { it.id }.toSet()

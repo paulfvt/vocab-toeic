@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
+    <string name="nav_grammar">Grammaire</string>
+    <string name="grammar_title">Grammaire</string>
+    <string name="grammar_intro">Les points de grammaire les plus testés en Part 5 et 6. Quelques questions s\'ajoutent aussi chaque jour à ta séance.</string>
+    <string name="grammar_progress">Maîtrisées : %1$d sur %2$d · vues : %3$d</string>
+    <string name="grammar_practice">S\'entraîner · %d questions</string>
+    <string name="grammar_rules">Les règles</string>
+    <string name="choice_grammar">Grammaire · %s</string>
+</resources>

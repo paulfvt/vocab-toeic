@@ -46,6 +46,14 @@ exercices changent à mesure que tu connais un mot : le reconnaître, le compren
 - Phrase à trou façon Part 5 : les mauvais choix viennent de la famille du mot (employ, employee, employment…).
 - Bonne forme du mot, préposition (comply *with*), mots piégeux et faux amis (affect / effect, actually…).
 
+**La grammaire**
+- 124 questions façon Part 5 en 5 thèmes : pronoms relatifs (who / whom / whose / which…), temps et voix passive,
+  connecteurs (although / despite…), comparatifs et quantités, pronoms et déterminants.
+- Après chaque réponse, la règle en une phrase et la traduction. Les règles de chaque thème sont résumées dans
+  l'onglet Grammaire.
+- Quelques questions chaque jour dans la séance, avec la même répétition espacée que les mots, et un entraînement
+  libre par thème.
+
 **Le vocabulaire**
 - 992 mots et expressions en 10 thèmes : bureau, RH, finance, marketing, logistique, voyages, restauration,
   contrats, santé, immobilier. Trois niveaux (vers 600, 750 et 850 points) et 42 pièges.
@@ -73,7 +81,8 @@ les fonctionnalités dans le [cahier des charges](docs/cahier-des-charges.md) et
 ./gradlew ktlintCheck lintDebug testDebugUnitTest assembleDebug
 ```
 
-Le vocabulaire se modifie dans [tools/vocab](tools/vocab/README.md), puis passe par le script de validation.
+Le vocabulaire se modifie dans [tools/vocab](tools/vocab/README.md) et la grammaire dans
+[tools/grammar](tools/grammar/README.md), puis passent par leur script de validation.
 
 **Signer une version** : copier `keystore.properties.example` en `keystore.properties` (ignoré par Git) et le
 remplir. Sans ce fichier, la release est signée avec la clé de debug, pour les tests seulement. Pour créer la clé :

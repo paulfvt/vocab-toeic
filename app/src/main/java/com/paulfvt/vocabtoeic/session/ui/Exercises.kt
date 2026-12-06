@@ -372,6 +372,14 @@ fun TrapExercise(exercise: Exercise.TrapChoice, onAnswer: (Boolean) -> Unit, onC
 }
 
 @Composable
+fun GrammarExercise(exercise: Exercise.Grammar, onAnswer: (Boolean) -> Unit, onContinue: () -> Unit) {
+    val overline = stringResource(R.string.choice_grammar, exercise.topicName)
+    // Correction : la règle, puis la phrase traduite.
+    val explanation = "${exercise.question.rule}\n\n« ${exercise.question.french} »"
+    ChoiceLayout(overline, exercise.sentence, exercise.choices, explanation, onAnswer, onContinue)
+}
+
+@Composable
 private fun ChoiceLayout(
     overline: String,
     sentence: GapSentence,

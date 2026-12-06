@@ -1,5 +1,7 @@
 package com.paulfvt.vocabtoeic.session.domain
 
+import com.paulfvt.vocabtoeic.grammar.domain.GrammarQuestion
+
 // Un écran de la séance. reviewIds : les mots (ou le piège) dont la répétition espacée dépend de la réponse.
 sealed interface Exercise {
     val reviewIds: List<String>
@@ -26,6 +28,15 @@ sealed interface Exercise {
         Exercise {
         override val reviewIds get() = listOf(trap.reviewId)
     }
+
+    data class Grammar(
+        val question: GrammarQuestion,
+        val topicName: String,
+        val sentence: GapSentence,
+        val choices: List<String>
+    ) : Exercise {
+        override val reviewIds get() = listOf(question.reviewId)
+    }
 }
 
 enum class ChoiceKind { GAP_FILL, WORD_FORM, PREPOSITION }
@@ -42,4 +53,5 @@ val Exercise.logName: String
             ChoiceKind.PREPOSITION -> "preposition"
         }
         is Exercise.TrapChoice -> "trap"
+        is Exercise.Grammar -> "grammar"
     }

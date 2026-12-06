@@ -24,6 +24,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.paulfvt.vocabtoeic.R
+import com.paulfvt.vocabtoeic.grammar.ui.GrammarScreen
+import com.paulfvt.vocabtoeic.grammar.ui.GrammarTopicScreen
 import com.paulfvt.vocabtoeic.home.HomeScreen
 import com.paulfvt.vocabtoeic.library.ui.EditWordScreen
 import com.paulfvt.vocabtoeic.library.ui.LibraryScreen
@@ -52,9 +54,15 @@ data object SettingsRoute
 @Serializable
 data object MyWordsRoute
 
-// Séance du jour (themeId = null) ou entraînement libre sur un thème.
+// Séance du jour (les deux à null), entraînement libre sur un thème de mots ou sur un thème de grammaire.
 @Serializable
-data class SessionRoute(val themeId: String? = null)
+data class SessionRoute(val themeId: String? = null, val grammarTopicId: String? = null)
+
+@Serializable
+data object GrammarRoute
+
+@Serializable
+data class GrammarTopicRoute(val topicId: String)
 
 @Serializable
 data class ThemeRoute(val themeId: String)
@@ -74,6 +82,7 @@ private enum class TopLevel(
 ) {
     HOME(HomeRoute, HomeRoute::class, R.string.nav_home, R.drawable.ic_home),
     LIBRARY(LibraryRoute, LibraryRoute::class, R.string.nav_library, R.drawable.ic_layers),
+    GRAMMAR(GrammarRoute, GrammarRoute::class, R.string.nav_grammar, R.drawable.ic_text_fields),
     STATS(StatsRoute, StatsRoute::class, R.string.nav_stats, R.drawable.ic_trending_up),
     SETTINGS(SettingsRoute, SettingsRoute::class, R.string.nav_settings, R.drawable.ic_settings)
 }
@@ -83,7 +92,7 @@ fun VocabNavHost() {
     val navController = rememberNavController()
     val backStack by navController.currentBackStackEntryAsState()
     val destination = backStack?.destination
-    // La barre du bas n'apparaît que sur les quatre écrans principaux, pas en séance ni dans les fiches.
+    // La barre du bas n'apparaît que sur les cinq écrans principaux, pas en séance ni dans les fiches.
     val current = TopLevel.entries.firstOrNull { tab -> destination?.hasRoute(tab.routeClass) == true }
     Scaffold(
         bottomBar = {
@@ -125,6 +134,15 @@ fun VocabNavHost() {
                     onOpenTheme = { navController.navigate(ThemeRoute(it)) },
                     onOpenWord = { navController.navigate(WordRoute(it)) },
                     onAddWord = { navController.navigate(EditWordRoute()) }
+                )
+            }
+            composable<GrammarRoute> {
+                GrammarScreen(onOpenTopic = { navController.navigate(GrammarTopicRoute(it)) })
+            }
+            composable<GrammarTopicRoute> {
+                GrammarTopicScreen(
+                    onBack = { navController.popBackStack() },
+                    onPractice = { navController.navigate(SessionRoute(grammarTopicId = it)) }
                 )
             }
             composable<StatsRoute> { StatsScreen(onOpenWord = { navController.navigate(WordRoute(it)) }) }
