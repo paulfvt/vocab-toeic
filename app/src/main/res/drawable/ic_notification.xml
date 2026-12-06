@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Petite icône de notification : deux cartes, en une seule couleur (Android la teinte lui-même). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8,3h11a2,2 0,0 1,2 2v12a2,2 0,0 1,-2 2h-1v-12a2,2 0,0 0,-2 -2h-10a2,2 0,0 1,2 -2z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5,6h10a2,2 0,0 1,2 2v11a2,2 0,0 1,-2 2h-10a2,2 0,0 1,-2 -2v-11a2,2 0,0 1,2 -2zM7.5,13.5l-1.4,1.4 3,3 5.4,-5.4 -1.4,-1.4 -4,4z" />
+</vector>

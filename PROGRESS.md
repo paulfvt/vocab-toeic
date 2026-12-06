@@ -1,5 +1,27 @@
 # Avancement
 
+## Phases 6 et 7 — Accueil, bibliothèque, réglages : terminées le 6 décembre 2026 (à tester sur le téléphone)
+
+- Barre du bas : Accueil · Bibliothèque · Progrès · Réglages (4e onglet demandé par le développeur).
+- Accueil : date, streak avec les jours de la semaine, séance du jour (révisions, nouveaux mots, durée) ou
+  « terminée » avec l'entraînement libre, mots maîtrisés.
+- Bibliothèque : thèmes avec leur progression, recherche en anglais et en français (sans accents), liste des mots
+  d'un thème avec « S'entraîner sur ce thème », fiche d'un mot (exemple, famille, préposition, prochaine révision).
+- Mots personnels : base v2 (table `custom_word`, migration automatique testée sur l'émulateur), ajout depuis la
+  Bibliothèque ou les Réglages, doublon signalé dès la saisie avec « Voir sa fiche », mot entre accolades ajouté
+  tout seul dans la phrase d'exemple, modification et suppression, liste « Mes mots ».
+- Progrès : mots par état, réponses justes sur 30 jours (flashcards exclues), mots les plus ratés.
+- Réglages : nouveaux mots par jour, révisions au plus, niveau, thèmes des nouveaux mots, thème clair / sombre /
+  système, rappel quotidien (permission demandée à l'activation, alarme inexacte sans permission spéciale,
+  reprogrammée après redémarrage), sauvegarde et restauration dans un fichier JSON choisi par l'utilisateur
+  (remplacement complet, état recalculé depuis l'historique), « À propos ».
+- Corrigé en testant : vocabulaire vide au premier lancement sur l'accueil (non rechargé après l'import), piège
+  compté comme nouveau mot, marge du haut en double, bouton « Enregistrer » hors de l'écran, interrupteur du
+  rappel trop petit, rappel jamais affiché sous Android 8 à 12 (trouvé par le lint).
+- Vérifié sur l'émulateur : accueil, recherche « facture », doublon « Deadline », ajout de « stapler », rappel
+  activé (alarme à 19 h vue dans `dumpsys alarm`), export puis restauration. 64 tests JVM, 1 test instrumenté.
+- À tester sur le téléphone : la notification elle-même (l'émulateur n'a pas attendu 19 h), thème clair.
+
 ## Phases 4 et 5 — Séance : terminées le 6 décembre 2026 (à tester sur le téléphone)
 
 - Données : `SessionRepository` (vocabulaire depuis Room, états, réponse enregistrée dans `review_log` puis état du

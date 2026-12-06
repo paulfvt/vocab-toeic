@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
+    <string name="stats_title">Progrès</string>
+    <string name="stats_words">Tes mots</string>
+    <string name="stats_accuracy">Réponses justes sur 30 jours</string>
+    <string name="stats_accuracy_value">%1$d %%</string>
+    <plurals name="stats_answers">
+        <item quantity="one">sur %d réponse</item>
+        <item quantity="many">sur %d réponses</item>
+        <item quantity="other">sur %d réponses</item>
+    </plurals>
+    <string name="stats_no_answer">Pas encore de réponse ces 30 derniers jours.</string>
+    <string name="stats_most_missed">Mots les plus ratés</string>
+    <plurals name="stats_lapses">
+        <item quantity="one">%d fois</item>
+        <item quantity="many">%d fois</item>
+        <item quantity="other">%d fois</item>
+    </plurals>
+</resources>

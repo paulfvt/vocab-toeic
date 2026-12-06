@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
+    <string name="nav_home">Accueil</string>
+    <string name="nav_library">Bibliothèque</string>
+    <string name="nav_stats">Progrès</string>
+
+    <string name="home_greeting">Bonjour</string>
+    <string name="home_today_session">Séance du jour</string>
+    <string name="home_session_summary">%1$s · %2$s</string>
+    <plurals name="home_reviews">
+        <item quantity="one">%d révision</item>
+        <item quantity="many">%d révisions</item>
+        <item quantity="other">%d révisions</item>
+    </plurals>
+    <plurals name="home_new_words">
+        <item quantity="one">%d nouveau</item>
+        <item quantity="many">%d nouveaux</item>
+        <item quantity="other">%d nouveaux</item>
+    </plurals>
+    <plurals name="home_minutes">
+        <item quantity="one">Environ %d minute</item>
+        <item quantity="many">Environ %d minutes</item>
+        <item quantity="other">Environ %d minutes</item>
+    </plurals>
+    <string name="home_start">Commencer</string>
+    <string name="home_done_title">Séance du jour terminée</string>
+    <string name="home_done_body">Reviens demain pour la suite, ou entraîne-toi sur un thème.</string>
+    <string name="home_practice">S\'entraîner sur un thème</string>
+    <string name="home_nothing">Rien à réviser aujourd\'hui. Ajoute des thèmes ou des nouveaux mots dans les réglages.</string>
+    <string name="home_mastered">Maîtrisés</string>
+    <string name="home_mastered_value">%1$d / %2$d</string>
+    <!-- Initiales des jours, de lundi à dimanche. -->
+    <string name="home_week_letters">LMMJVSD</string>
+    <string name="home_week_description">Semaine : %1$d séances sur %2$d jours</string>
+</resources>

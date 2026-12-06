@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="session_close">Quitter la séance</string>
     <string name="session_progress">Progression de la séance</string>
     <string name="session_continue">Continuer</string>
@@ -44,7 +44,8 @@
     <string name="finished_score_label">réponses justes</string>
     <string name="finished_mastered">Nouveaux mots maîtrisés</string>
     <string name="finished_done">Terminer</string>
-    <plurals name="streak_days">
+    <!-- Le nombre est affiché à côté, en grand : seul le mot change. -->
+    <plurals name="streak_days" tools:ignore="ImpliedQuantity">
         <item quantity="one">jour d\'affilée</item>
         <item quantity="many">jours d\'affilée</item>
         <item quantity="other">jours d\'affilée</item>

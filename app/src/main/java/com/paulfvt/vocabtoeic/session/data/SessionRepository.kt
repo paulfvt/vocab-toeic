@@ -29,6 +29,7 @@ import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 
 data class Vocabulary(val words: List<VocabWord>, val traps: List<Trap>)
@@ -76,6 +77,11 @@ class SessionRepository @Inject constructor(
         return Vocabulary(mergeVocabulary(words, custom), traps)
     }
 
+    // Vocabulaire rechargé à la fin de l'import du vocabulaire embarqué (premier lancement, mise à jour) et à chaque
+    // ajout, modification ou suppression d'un mot personnel.
+    fun observeVocabulary(): Flow<Vocabulary> =
+        combine(vocabDao.observeWordCount(), customWordDao.observeAll()) { _, _ -> Unit }.map { loadVocabulary() }
+
     suspend fun states(): Map<String, ReviewState> = reviewDao.getStates().associate { it.wordId to it.toDomain() }
 
     fun observeStates(): Flow<Map<String, ReviewState>> =
@@ -120,6 +126,10 @@ class SessionRepository @Inject constructor(
 
     suspend fun markTodayCompleted() {
         preferences.edit { it[COMPLETED_DAYS] = it[COMPLETED_DAYS].orEmpty() + today().toString() }
+    }
+
+    suspend fun replaceCompletedDays(days: Set<Long>) {
+        preferences.edit { it[COMPLETED_DAYS] = days.map(Long::toString).toSet() }
     }
 
     private fun epochDay(millis: Long): Long =

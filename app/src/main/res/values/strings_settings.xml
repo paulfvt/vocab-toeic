@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
+    <string name="nav_settings">Réglages</string>
+    <string name="settings_title">Réglages</string>
+
+    <string name="settings_session">Séance du jour</string>
+    <string name="settings_new_words">Nouveaux mots par jour</string>
+    <string name="settings_max_reviews">Révisions au plus par séance</string>
+    <string name="settings_decrease">Moins</string>
+    <string name="settings_increase">Plus</string>
+    <string name="settings_level">Niveau des nouveaux mots</string>
+    <string name="settings_level_1">Jusqu\'à 600</string>
+    <string name="settings_level_2">Jusqu\'à 750</string>
+    <string name="settings_level_3">Tous (850+)</string>
+    <string name="settings_themes">Thèmes des nouveaux mots</string>
+    <string name="settings_themes_all">Tous les thèmes</string>
+    <string name="settings_themes_help">Les mots déjà vus restent révisés, quel que soit leur thème.</string>
+
+    <string name="settings_my_words">Mes mots</string>
+    <plurals name="settings_my_words_count">
+        <item quantity="one">%d mot ajouté par toi</item>
+        <item quantity="many">%d mots ajoutés par toi</item>
+        <item quantity="other">%d mots ajoutés par toi</item>
+    </plurals>
+    <string name="settings_my_words_open">Voir mes mots</string>
+    <string name="my_words_empty">Tu n\'as pas encore ajouté de mot. Ajoute ceux que tu croises dans tes annales ou au travail.</string>
+
+    <string name="settings_reminder">Rappel quotidien</string>
+    <string name="settings_reminder_switch">Me rappeler ma séance</string>
+    <string name="settings_reminder_help">Seulement si la séance du jour n\'est pas faite.</string>
+    <string name="settings_reminder_time">Heure : %1$s</string>
+    <string name="settings_reminder_change">Changer l\'heure</string>
+    <string name="settings_reminder_denied">Notifications refusées : autorise-les dans les réglages d\'Android pour recevoir le rappel.</string>
+    <string name="settings_ok">OK</string>
+
+    <string name="settings_appearance">Apparence</string>
+    <string name="settings_theme_system">Comme le téléphone</string>
+    <string name="settings_theme_light">Clair</string>
+    <string name="settings_theme_dark">Sombre</string>
+
+    <string name="settings_backup">Sauvegarde</string>
+    <string name="settings_backup_help">Ta progression, tes mots et tes réglages dans un fichier, à garder hors du téléphone.</string>
+    <string name="settings_export">Exporter ma progression</string>
+    <string name="settings_import">Restaurer une sauvegarde</string>
+    <string name="settings_export_done">Sauvegarde enregistrée.</string>
+    <string name="settings_export_failed">La sauvegarde n\'a pas pu être enregistrée.</string>
+    <string name="settings_import_invalid">Ce fichier n\'est pas une sauvegarde de Vocab TOEIC.</string>
+    <string name="settings_import_title">Restaurer cette sauvegarde ?</string>
+    <plurals name="settings_import_body">
+        <item quantity="one">%1$d réponse et %2$d mot(s) personnel(s). Ta progression actuelle sera remplacée, ce n\'est pas annulable.</item>
+        <item quantity="many">%1$d réponses et %2$d mot(s) personnel(s). Ta progression actuelle sera remplacée, ce n\'est pas annulable.</item>
+        <item quantity="other">%1$d réponses et %2$d mot(s) personnel(s). Ta progression actuelle sera remplacée, ce n\'est pas annulable.</item>
+    </plurals>
+    <string name="settings_import_confirm">Restaurer</string>
+    <string name="settings_import_done">Sauvegarde restaurée.</string>
+    <string name="settings_backup_file_name">vocab-toeic-sauvegarde-%1$s.json</string>
+
+    <string name="settings_about">À propos</string>
+    <string name="settings_about_body">Vocab TOEIC %1$s. Projet personnel, non affilié à ETS (TOEIC est une marque déposée d\'ETS). Code source sous licence MIT. Vocabulaire rédigé pour l\'app.</string>
+
+    <string name="reminder_channel">Rappel de révision</string>
+    <string name="reminder_title">Ta séance du jour t\'attend</string>
+    <string name="reminder_text">Dix minutes de vocabulaire pour garder ta série.</string>
+</resources>

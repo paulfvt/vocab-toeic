@@ -1,13 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="app_name">Vocab TOEIC</string>
-    <string name="home_title">Vocab TOEIC</string>
-    <string name="home_placeholder">Accueil complet à venir (phase 6).</string>
-    <string name="home_start">Commencer la séance</string>
-    <!-- %1$d : nombre de mots, %2$d : nombre de thèmes. -->
-    <plurals name="home_word_count">
-        <item quantity="one">%1$d mot dans %2$d thèmes</item>
-        <item quantity="many">%1$d mots dans %2$d thèmes</item>
-        <item quantity="other">%1$d mots dans %2$d thèmes</item>
-    </plurals>
 </resources>

@@ -20,4 +20,7 @@ interface CustomWordDao {
 
     @Delete
     suspend fun delete(word: CustomWordEntity)
+
+    @Query("DELETE FROM custom_word")
+    suspend fun deleteAll()
 }

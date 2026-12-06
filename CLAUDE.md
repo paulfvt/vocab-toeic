@@ -41,3 +41,7 @@ une ou deux phrases. En cas d'ambiguïté ou de point non couvert, pose la quest
 - (5 décembre 2026) Travail en boucle autonome : design choisi sans validation préalable, style épuré mais classe ;
   vérifications sur l'émulateur, tests sur le téléphone notés dans `PROGRESS.md` pour plus tard ; arrêt avant la
   signature de la release (clé et mots de passe faits par le développeur).
+- (6 décembre 2026) Design « Papier & encre » validé. Règles de séance validées (rythme SM-2, réglages qui ne
+  filtrent que les nouveaux mots, tolérance d'écriture, indice = Difficile, mot raté reproposé).
+- (6 décembre 2026) 4e onglet « Réglages » : réglages de l'app et « Mes mots » (liste, ajout, modification des mots
+  personnels), en plus de l'ajout depuis la Bibliothèque.
