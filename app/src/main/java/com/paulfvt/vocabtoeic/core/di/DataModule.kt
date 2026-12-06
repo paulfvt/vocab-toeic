@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
+import com.paulfvt.vocabtoeic.core.database.CustomWordDao
 import com.paulfvt.vocabtoeic.core.database.ReviewDao
 import com.paulfvt.vocabtoeic.core.database.VocabDao
 import com.paulfvt.vocabtoeic.core.database.VocabDatabase
@@ -26,6 +27,9 @@ object DataModule {
 
     @Provides
     fun provideVocabDao(database: VocabDatabase): VocabDao = database.vocabDao()
+
+    @Provides
+    fun provideCustomWordDao(database: VocabDatabase): CustomWordDao = database.customWordDao()
 
     @Provides
     fun provideReviewDao(database: VocabDatabase): ReviewDao = database.reviewDao()

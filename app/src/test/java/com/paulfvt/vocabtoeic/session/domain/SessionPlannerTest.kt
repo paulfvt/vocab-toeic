@@ -166,6 +166,15 @@ class SessionPlannerTest {
     }
 
     @Test
+    fun `custom words replace built-in words with the same english`() {
+        val builtIn = listOf(word("deadline"), word("invoice"))
+        val custom = listOf(word("custom-1").copy(english = "Deadline"))
+        val merged = mergeVocabulary(builtIn, custom)
+        assertEquals(listOf("invoice", "custom-1"), merged.map { it.id })
+        assertTrue(merged.last().isCustom)
+    }
+
+    @Test
     fun `estimated duration rounds up to whole minutes`() {
         assertEquals(0, SessionPlanner.estimatedMinutes(emptyList()))
         assertEquals(1, SessionPlanner.estimatedMinutes(listOf(Exercise.Writing(words.first()))))

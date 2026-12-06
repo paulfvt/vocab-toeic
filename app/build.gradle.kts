@@ -42,6 +42,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Les schémas exportés servent aussi aux tests de migration instrumentés.
+    sourceSets {
+        getByName("androidTest").assets.directories.add("$projectDir/schemas")
+    }
+
     buildFeatures {
         compose = true
     }
@@ -76,4 +81,9 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    // MigrationTestHelper : ouvre une base dans un ancien schéma pour tester chaque migration.
+    androidTestImplementation(libs.androidx.room.testing)
 }

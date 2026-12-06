@@ -5,9 +5,11 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.room.withTransaction
+import com.paulfvt.vocabtoeic.core.database.CustomWordDao
 import com.paulfvt.vocabtoeic.core.database.ReviewDao
 import com.paulfvt.vocabtoeic.core.database.VocabDao
 import com.paulfvt.vocabtoeic.core.database.VocabDatabase
+import com.paulfvt.vocabtoeic.core.database.entity.CustomWordEntity
 import com.paulfvt.vocabtoeic.core.database.entity.ReviewLogEntity
 import com.paulfvt.vocabtoeic.core.database.entity.ReviewStateEntity
 import com.paulfvt.vocabtoeic.review.domain.LoggedAnswer
@@ -20,6 +22,7 @@ import com.paulfvt.vocabtoeic.session.domain.Trap
 import com.paulfvt.vocabtoeic.session.domain.TrapItem
 import com.paulfvt.vocabtoeic.session.domain.TrapKind
 import com.paulfvt.vocabtoeic.session.domain.VocabWord
+import com.paulfvt.vocabtoeic.session.domain.mergeVocabulary
 import java.time.Clock
 import java.time.Instant
 import java.time.LocalDate
@@ -35,6 +38,7 @@ data class Vocabulary(val words: List<VocabWord>, val traps: List<Trap>)
 class SessionRepository @Inject constructor(
     private val database: VocabDatabase,
     private val vocabDao: VocabDao,
+    private val customWordDao: CustomWordDao,
     private val reviewDao: ReviewDao,
     private val preferences: DataStore<Preferences>,
     private val clock: Clock
@@ -68,7 +72,8 @@ class SessionRepository @Inject constructor(
                 items = items[trap.id].orEmpty().map { TrapItem(it.english, it.french, it.sentence) }
             )
         }
-        return Vocabulary(words, traps)
+        val custom = customWordDao.getAll().map { it.toDomain() }
+        return Vocabulary(mergeVocabulary(words, custom), traps)
     }
 
     suspend fun states(): Map<String, ReviewState> = reviewDao.getStates().associate { it.wordId to it.toDomain() }
@@ -119,6 +124,18 @@ class SessionRepository @Inject constructor(
 
     private fun epochDay(millis: Long): Long =
         Instant.ofEpochMilli(millis).atZone(clock.zone).toLocalDate().toEpochDay()
+
+    private fun CustomWordEntity.toDomain() = VocabWord(
+        id = id,
+        themeId = themeId,
+        english = english,
+        partOfSpeech = partOfSpeech,
+        translations = translations,
+        // Les mots personnels arrivent en premier parmi les nouveaux mots.
+        level = 1,
+        exampleEnglish = exampleEnglish,
+        exampleFrench = exampleFrench
+    )
 
     private fun ReviewStateEntity.toDomain() = ReviewState(repetitions, intervalDays, easeFactor, dueEpochDay, lapses)
 

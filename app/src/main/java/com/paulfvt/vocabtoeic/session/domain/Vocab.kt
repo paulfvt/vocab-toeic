@@ -1,5 +1,7 @@
 package com.paulfvt.vocabtoeic.session.domain
 
+import com.paulfvt.vocabtoeic.core.domain.normalizeForComparison
+
 // Vocabulaire tel que le voit la logique de séance, sans rien de Room ni d'Android.
 
 data class VocabWord(
@@ -15,6 +17,17 @@ data class VocabWord(
     val family: List<FamilyMember> = emptyList(),
     val preposition: Preposition? = null
 )
+
+// Mots embarqués et mots personnels réunis. Un mot personnel dont l'anglais existe aussi dans le vocabulaire
+// embarqué (arrivé avec une mise à jour) l'emporte : il garde sa progression et le mot embarqué est ignoré.
+fun mergeVocabulary(builtIn: List<VocabWord>, custom: List<VocabWord>): List<VocabWord> {
+    val customKeys = custom.map { normalizeForComparison(it.english) }.toSet()
+    return builtIn.filter { normalizeForComparison(it.english) !in customKeys } + custom
+}
+
+val VocabWord.isCustom: Boolean get() = id.startsWith(CUSTOM_ID_PREFIX)
+
+const val CUSTOM_ID_PREFIX = "custom-"
 
 data class FamilyMember(val english: String, val partOfSpeech: String)
 
