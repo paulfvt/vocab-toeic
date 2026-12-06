@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -6,6 +8,14 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.room)
     alias(libs.plugins.ktlint)
+}
+
+// Clé de la version publique (APK des Releases GitHub) : chemin et mots de passe lus dans keystore.properties, ignoré
+// par Git (modèle : keystore.properties.example). Toutes les versions doivent être signées avec la même clé : sans
+// elle, une mise à jour ne s'installe plus par-dessus la précédente.
+val keystorePropertiesFile: File = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.exists()) keystorePropertiesFile.inputStream().use { load(it) }
 }
 
 android {
@@ -18,15 +28,27 @@ android {
         targetSdk = 36
         // À augmenter à chaque version publiée : Android refuse une mise à jour dont le versionCode n'est pas plus grand.
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (keystorePropertiesFile.exists()) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Signature de la version publique ajoutée en phase 8 ; d'ici là, clé de debug pour tester la release.
-            signingConfig = signingConfigs.getByName("debug")
+            // Sans keystore.properties (CI, autre PC), la release est signée avec la clé de debug pour pouvoir
+            // l'installer et la tester. Un tel APK ne doit pas être publié : il ne s'installerait pas par-dessus.
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
             isMinifyEnabled = true
             // Retire aussi les ressources inutilisées de l'APK final.
             isShrinkResources = true

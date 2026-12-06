@@ -1,5 +1,20 @@
 # Avancement
 
+## Phase 8 — Version 1.0 : préparée le 6 décembre 2026, signature et publication à faire par le développeur
+
+Fait :
+- `versionName` 1.0.0, `versionCode` 1. Signature lue dans `keystore.properties` (ignoré par Git, modèle
+  `keystore.properties.example`) ; sans ce fichier, la release reste signée avec la clé de debug.
+- Release minifiée par R8 (APK de 1,9 Mo) installée sur l'émulateur : séance complète du premier jour (11/11,
+  streak à 1), bibliothèque, fiche, réglages, thème clair. Aucun plantage.
+- README avec 6 captures (`docs/screenshots/`, émulateur, aucune donnée personnelle), installation, signature.
+
+Reste, pour le développeur :
+1. Créer la clé (commande `keytool` dans le README), la garder hors du dépôt, remplir `keystore.properties`.
+2. `./gradlew assembleRelease`, renommer `app/build/outputs/apk/release/app-release.apk` en `VocabTOEIC.apk`.
+3. Installer sur le téléphone et faire les tests listés plus bas (phases 4 à 7).
+4. Publier : `gh release create v1.0.0 VocabTOEIC.apk --title "Vocab TOEIC 1.0.0"`.
+
 ## Phases 6 et 7 — Accueil, bibliothèque, réglages : terminées le 6 décembre 2026 (à tester sur le téléphone)
 
 - Barre du bas : Accueil · Bibliothèque · Progrès · Réglages (4e onglet demandé par le développeur).
